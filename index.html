@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audien MAX — Studio Naskah &amp; SEO</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 44 L29 18 L35 18 L46 44 L39.5 44 L37 37.5 L27 37.5 L24.5 44 Z M29 32 L35 32 L32 24 Z' fill='%23ffffff'/%3E%3Ccircle cx='49' cy='16' r='5.5' fill='%2310b981'/%3E%3C/svg%3E"
+  />
+  <meta name="theme-color" content="#0f172a" />
+<link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 28px; }
+    header {
+      background: #0f172a; color: #fff; padding: 10px 14px;
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; }
+    .brand svg { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 7px; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 12px; }
+    .box, .item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin-bottom: 12px; position: relative;
+    }
+    h1, h2 { margin: 0 0 6px; font-size: 15px; font-weight: 800; }
+    .desc { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin: 10px 0 5px; color: #334155; }
+    input, textarea {
+      width: 100%; padding: 9px 11px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--soft); color: var(--text); font-size: 13.5px;
+    }
+    textarea { min-height: 78px; resize: vertical; line-height: 1.45; }
+    textarea[readonly] { background: #f8fafc; }
+    textarea.editing { background: #fff; border-color: var(--primary); }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 600px) {
+      .g2 { grid-template-columns: minmax(0, 1fr); }
+      .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    button {
+      border: none; border-radius: 9px; padding: 9px 12px; font-size: 12.5px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .p { background: var(--primary); color: #fff; }
+    .a { background: var(--accent); color: #052e16; }
+    .o { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .hbtn { background: rgba(255,255,255,.15); color: #fff; padding: 6px 10px; font-size: 12px; }
+    .hbtn.solid { background: var(--accent); color: #052e16; }
+    .choice { background: var(--soft); color: #334155; border: 1px solid var(--border); width: 100%; }
+    .choice.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .ctype.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .langbtn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-right: 105px; margin-bottom: 6px; }
+    .badge {
+      position: absolute; top: 10px; right: 10px; padding: 4px 9px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 800; border: 1px solid transparent;
+    }
+    .r { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    .y { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .g { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .meta { font-size: 11.5px; color: var(--muted); }
+    .note { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--soft); border: 1px dashed var(--border); font-size: 12px; color: #334155; }
+    .lang-drawer {
+      margin-top: 8px; padding: 10px; border-radius: 10px;
+      background: var(--soft); border: 1px solid var(--border);
+    }
+    .toast {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 12.5px; z-index: 50;
+    }
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,.55);
+      display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 40;
+    }
+    .modal { background: #fff; border-radius: 14px; padding: 16px; width: 100%; max-width: 380px; }
+    .hist { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; margin-top: 8px; background: var(--soft); flex-wrap: wrap; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#1e293b" />
+        <path d="M18 44 L29 18 L35 18 L46 44 L39.5 44 L37 37.5 L27 37.5 L24.5 44 Z M29 32 L35 32 L32 24 Z" fill="#ffffff" />
+        <circle cx="49" cy="16" r="5.5" fill="#10b981" />
+      </svg>
+      <span>Audien MAX</span>
+    </div>
+    <div id="guestBar">
+      <button type="button" class="hbtn" id="btnOpenLogin">Login</button>
+      <button type="button" class="hbtn solid" id="btnOpenReg">Daftar</button>
+    </div>
+    <div id="userBar" class="hidden">
+      <span id="userLabel" style="font-size:12px;margin-right:6px;"></span>
+      <button type="button" class="hbtn" id="btnLogout">Keluar</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="box">
+      <h1>1. Platform, Tipe Kreator, Bahasa &amp; Video / Topik</h1>
+      <p class="desc">Mesin lokal otomatis tanpa API Key: pilih bahasa sesuai tipe kreator, racik hook 3–5 detik, naskah per detik, CTA, caption, dan paket SEO.</p>
+
+      <label>Platform</label>
+      <div class="g3" id="platGroup">
+        <button type="button" class="choice active" data-p="TikTok">TikTok</button>
+        <button type="button" class="choice" data-p="Instagram">Instagram</button>
+        <button type="button" class="choice" data-p="Facebook">Facebook</button>
+        <button type="button" class="choice" data-p="Shorts">Shorts</button>
+        <button type="button" class="choice" data-p="Shopee">Shopee</button>
+        <button type="button" class="choice" data-p="Tokopedia">Tokopedia</button>
+      </div>
+
+      <label>Tipe Kreator</label>
+      <div class="g2" id="typeGroup">
+        <button type="button" class="choice ctype active" data-t="bisnis">Kreator Bisnis / UMKM (CTA Jualan)</button>
+        <button type="button" class="choice ctype" data-t="konten">Kreator Konten (CTA Interaksi)</button>
+      </div>
+
+      <label>Bahasa Audiens</label>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="o" id="btnToggleLang">Pilih Bahasa</button>
+        <span class="meta" id="activeLangText">Aktif: Bahasa Indonesia</span>
+      </div>
+
+      <div class="lang-drawer hidden" id="langDrawer">
+        <div class="meta" id="langScopeNote" style="margin-bottom:6px;">Opsi bahasa untuk Kreator Bisnis / UMKM:</div>
+        <div class="g2" id="langOptionsGroup"></div>
+      </div>
+
+      <div class="g2">
+        <div>
+          <label for="vidInput">Video (Opsional)</label>
+          <input type="file" id="vidInput" accept="video/*" />
+        </div>
+        <div>
+          <label for="topicInp">Topik / Produk</label>
+          <input type="text" id="topicInp" placeholder="Contoh: Kipas leher / Cara Mengatur Keuangan" />
+        </div>
+      </div>
+
+      <div id="vidInfo" class="note hidden"></div>
+
+      <label for="detailInp">Poin Utama / Isi Video</label>
+      <textarea id="detailInp" placeholder="Contoh: Angin terasa sejuk, ringan dipakai, baterai awet seharian..."></textarea>
+
+      <div class="row">
+        <button type="button" class="p" id="btnGen">Racik Variasi Baru</button>
+        <button type="button" class="a" id="btnCopyAll">Salin Semua</button>
+        <button type="button" class="o" id="btnSave">Simpan Draf</button>
+      </div>
+    </section>
+
+    <div id="cardsArea"></div>
+
+    <section class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;">Riwayat Draf</h2>
+        <button type="button" class="o" id="btnClearHist" style="padding:6px 10px;font-size:12px;">Hapus</button>
+      </div>
+      <div id="histList"></div>
+    </section>
+  </main>
+
+  <div class="backdrop hidden" id="authModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="authTitle" style="margin:0;">Login</h2>
+        <button type="button" class="o" id="btnCloseAuth" style="padding:5px 9px;font-size:12px;">Tutup</button>
+      </div>
+      <div id="regWrap" class="hidden">
+        <label for="regName">Nama Kreator / Usaha</label>
+        <input type="text" id="regName" placeholder="Nama kamu" />
+      </div>
+      <label for="authUser">Username / Email</label>
+      <input type="text" id="authUser" placeholder="akun@email.com" />
+      <label for="authPass">Password</label>
+      <input type="password" id="authPass" placeholder="Min. 4 karakter" />
+      <div class="row">
+        <button type="button" class="p" id="btnAuthSubmit" style="flex:1;">Masuk</button>
+        <button type="button" class="o" id="btnSwitchAuth">Daftar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+// @ts-nocheck
+const U_KEY = "am_lite_users_v5";
+const S_KEY = "am_lite_session_v5";
+const G_KEY = "am_lite_guest_v5";
+
+const LANG_LABELS = {
+  id: "Bahasa Indonesia",
+  ms: "Bahasa Melayu / Malaysia",
+  en: "Bahasa Inggris",
+  zh: "Bahasa China",
+  ja: "Bahasa Jepang"
+};
+
+const LANG_BY_CREATOR = {
+  bisnis: ["id", "ms"],
+  konten: ["id", "en", "ms", "zh", "ja"]
+};
+
+const SPECS = [
+  { id: "hook", title: "Hook 3–5 Detik Pertama", sub: "Pembuka jelas untuk menahan scroll" },
+  { id: "script", title: "Naskah + Segmen Detik + CTA", sub: "Alur per detik & CTA sesuai tipe kreator" },
+  { id: "caption", title: "Judul / Caption", sub: "Disesuaikan dengan platform & bahasa" },
+  { id: "seoTitle", title: "SEO • Judul", sub: "Kata kunci utama di awal" },
+  { id: "seoDesc", title: "SEO • Deskripsi", sub: "Deskripsi jelas sesuai bahasa audiens" },
+  { id: "hashtag", title: "SEO • Hashtag", sub: "Hashtag relevan topik & platform" },
+  { id: "tags", title: "SEO • Tag", sub: "Tag kata kunci dipisah koma" }
+];
+
+const P_RULES = {
+  TikTok: { cMin: 70, cMax: 240, hMin: 4, hMax: 7, hExtra: ["#fyp", "#tiktok"], isMarket: false },
+  Instagram: { cMin: 90, cMax: 300, hMin: 5, hMax: 10, hExtra: ["#reels", "#instagramreels"], isMarket: false },
+  Facebook: { cMin: 100, cMax: 350, hMin: 3, hMax: 6, hExtra: ["#reelsfb", "#facebookreels"], isMarket: false },
+  Shorts: { cMin: 55, cMax: 160, hMin: 3, hMax: 5, hExtra: ["#shorts", "#youtubeshorts"], isMarket: false },
+  Shopee: { cMin: 80, cMax: 280, hMin: 4, hMax: 8, hExtra: ["#shopeefinds", "#shopee"], isMarket: true },
+  Tokopedia: { cMin: 80, cMax: 280, hMin: 3, hMax: 6, hExtra: ["#tokopedia", "#rekomendasi"], isMarket: true }
+};
+
+let plat = "TikTok";
+let ctype = "bisnis";
+let lang = "id";
+let langDrawerOpen = false;
+let authMode = "login";
+let curUser = "";
+let vidMeta = { has: false, name: "", topic: "", dur: 15, orient: "9:16" };
+let variantIdx = 0;
+const prevScore = {};
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.add("hidden"), 2200);
+}
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(U_KEY) || "{}"); } catch (e) { return {}; }
+}
+function saveUsers(u) { localStorage.setItem(U_KEY, JSON.stringify(u)); }
+
+function cleanSentence(txt) {
+  return String(txt || "")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,!?])/g, "$1")
+    .trim();
+}
+
+function renderLangOptions() {
+  const allowed = LANG_BY_CREATOR[ctype] || ["id", "ms"];
+  if (!allowed.includes(lang)) {
+    lang = allowed[0];
+  }
+  document.getElementById("activeLangText").textContent = `Aktif: ${LANG_LABELS[lang] || LANG_LABELS.id}`;
+  document.getElementById("langScopeNote").textContent = ctype === "bisnis"
+    ? "Pilihan bahasa untuk Kreator Bisnis / UMKM:"
+    : "Pilihan bahasa untuk Kreator Konten:";
+
+  const wrap = document.getElementById("langOptionsGroup");
+  wrap.className = allowed.length > 2 ? "g3" : "g2";
+  wrap.innerHTML = allowed.map((code) => (
+    `<button type="button" class="choice langbtn ${code === lang ? "active" : ""}" data-l="${code}">${LANG_LABELS[code]}</button>`
+  )).join("");
+
+  wrap.querySelectorAll(".langbtn").forEach((b) => {
+    b.addEventListener("click", () => {
+      lang = b.getAttribute("data-l") || "id";
+      renderLangOptions();
+      generateAll(false);
+    });
+  });
+}
+
+function renderFeatureCards() {
+  document.getElementById("cardsArea").innerHTML = SPECS.map((s) => (
+    `<section class="item">` +
+    `<span class="badge y" id="b-${s.id}">0/100</span>` +
+    `<div class="head"><div><h2>${s.title}</h2><div class="meta">${s.sub}</div></div></div>` +
+    `<textarea id="f-${s.id}" ${s.id === "script" ? 'style="min-height:135px;"' : ""} readonly></textarea>` +
+    `<div class="meta" id="h-${s.id}" style="margin-top:5px;"></div>` +
+    `<div class="foot"><span class="meta" id="m-${s.id}">0</span>` +
+    `<div class="row" style="margin-top:0;"><button type="button" class="o eb" data-k="${s.id}" style="padding:6px 10px;font-size:12px;">Edit</button>` +
+    `<button type="button" class="p cb" data-k="${s.id}" style="padding:6px 10px;font-size:12px;">Salin</button></div></div>` +
+    `</section>`
+  )).join("");
+
+  document.querySelectorAll(".eb").forEach((b) => b.addEventListener("click", () => toggleEdit(b.getAttribute("data-k"), b)));
+  document.querySelectorAll(".cb").forEach((b) => b.addEventListener("click", () => {
+    const k = b.getAttribute("data-k");
+    copyVal(document.getElementById("f-" + k).value.trim(), "Disalin!");
+  }));
+  SPECS.forEach((s) => {
+    document.getElementById("f-" + s.id).addEventListener("input", () => scoreField(s.id, false));
+  });
+}
+
+function toggleEdit(k, btn) {
+  const el = document.getElementById("f-" + k);
+  if (el.readOnly) {
+    el.readOnly = false;
+    el.classList.add("editing");
+    el.focus();
+    btn.textContent = "Selesai";
+  } else {
+    el.readOnly = true;
+    el.classList.remove("editing");
+    btn.textContent = "Edit";
+    scoreField(k, false);
+  }
+}
+
+function topicNow() {
+  const raw = document.getElementById("topicInp").value.trim() || vidMeta.topic;
+  if (raw) return cleanSentence(raw);
+  if (lang === "en") return ctype === "bisnis" ? "Daily Product" : "Practical Guide";
+  if (lang === "ms") return ctype === "bisnis" ? "Produk Harian" : "Panduan Ringkas";
+  if (lang === "zh") return ctype === "bisnis" ? "日常好物" : "实用分享";
+  if (lang === "ja") return ctype === "bisnis" ? "日常アイテム" : "実用ガイド";
+  return ctype === "bisnis" ? "Produk Harian" : "Panduan Praktis";
+}
+
+function detailNow(t, isBiz, isMarket, v) {
+  const raw = document.getElementById("detailInp").value.trim();
+  if (raw) return cleanSentence(raw).replace(/[.!?]+$/, "");
+
+  if (lang === "ms") {
+    const msBiz = [
+      "mudah digunakan dan selesa dipakai untuk aktiviti harian",
+      "praktis dibawa ke mana-mana dan membantu urusan seharian",
+      "direka supaya mudah dipakai untuk rutin harian anda"
+    ];
+    const msKonten = [
+      `menjelaskan perkara penting tentang ${t} secara ringkas`,
+      `berkongsi langkah mudah berkaitan ${t} yang senang diamalkan`,
+      `mengulas isi utama ${t} supaya lebih jelas difahami`
+    ];
+    return (isBiz || isMarket ? msBiz : msKonten)[v % 3];
+  }
+
+  if (lang === "en") {
+    const enKonten = [
+      `breaks down key takeaways on ${t} in clear, practical steps`,
+      `shares a simple perspective on ${t} you can apply right away`,
+      `highlights what matters most about ${t} without fluff`
+    ];
+    return enKonten[v % 3];
+  }
+
+  if (lang === "zh") {
+    const zhKonten = [
+      `用简单清晰的方式说明${t}的关键重点`,
+      `分享关于${t}的实用做法，方便直接参考`,
+      `梳理${t}的核心要点，让内容更容易看懂`
+    ];
+    return zhKonten[v % 3];
+  }
+
+  if (lang === "ja") {
+    const jaKonten = [
+      `${t}のポイントをわかりやすく整理して紹介します`,
+      `${t}についてすぐ試せる実用的な工夫をまとめました`,
+      `${t}の大切な要点を短くわかりやすく解説します`
+    ];
+    return jaKonten[v % 3];
+  }
+
+  const idBiz = [
+    "mudah digunakan dan nyaman dipakai untuk menemani aktivitas harian",
+    "praktis dibawa beraktivitas dan membantu kebutuhan sehari-hari dengan mudah",
+    "dirancang agar nyaman dipakai dan fungsional untuk rutinitas harian"
+  ];
+  const idKonten = [
+    `menjelaskan poin penting seputar ${t} dengan bahasa yang ringkas`,
+    `membahas langkah sederhana terkait ${t} yang mudah diterapkan`,
+    `mengulas hal utama dari ${t} agar lebih mudah dipahami`
+  ];
+  return (isBiz || isMarket ? idBiz : idKonten)[v % 3];
+}
+
+function buildLocalizedPack(t, d, isBiz, isMarket, platName, dur, hEnd, bEnd, v) {
+  if (lang === "ms") {
+    const hooks = isMarket || isBiz
+      ? [
+          `Semak dulu sebelum beli ${t}! Ini kelebihan utama yang perlu anda tahu.`,
+          `Sedang cari ${t} untuk kegunaan harian? Lihat info ringkas ini.`,
+          `Jangan tersalah pilih ${t}—perhatikan fungsi utamanya di awal video.`
+        ]
+      : [
+          `Jangan lepas pandang! Ini poin penting tentang ${t} yang sering terlepas.`,
+          `Satu perkara penting mengenai ${t} yang wajar anda beri perhatian.`,
+          `Fahami inti ${t} menerusi penerangan ringkas berikut.`
+        ];
+    const hook = hooks[v % hooks.length];
+    const body = d.charAt(0).toUpperCase() + d.slice(1) + ".";
+    const cta = isMarket || isBiz
+      ? `Semak butiran produk, baucar, dan promosi menarik di ${platName} sekarang sebelum kehabisan!`
+      : `Simpan video ini, tulis pendapat anda di ruangan komen, dan ikuti untuk perkongsian seterusnya!`;
+    const desc = `Ringkasan ${t} di ${platName}. ${body} ${cta}`;
+    const title = `${t} — ${isMarket || isBiz ? "Pilihan Praktis & Info Lengkap" : "Penjelasan Ringkas & Jelas"}`;
+    return { hook, body, cta, title, desc, secHook: "Hook", secBody: "Isi", secCta: "CTA" };
+  }
+
+  if (lang === "en") {
+    const hooks = [
+      `Don't scroll past—here is a key point about ${t} worth knowing.`,
+      `One practical detail about ${t} that often gets overlooked.`,
+      `Want a clearer look at ${t}? Watch this quick breakdown.`
+    ];
+    const hook = hooks[v % hooks.length];
+    const body = d.charAt(0).toUpperCase() + d.slice(1) + ".";
+    const cta = `Save this for later, share your thoughts in the comments, and follow for more!`;
+    const desc = `Quick breakdown on ${t} for ${platName}. ${body} ${cta}`;
+    const title = `${t} — Clear & Practical Breakdown`;
+    return { hook, body, cta, title, desc, secHook: "Hook", secBody: "Body", secCta: "CTA" };
+  }
+
+  if (lang === "zh") {
+    const hooks = [
+      `别划走！关于${t}，这几个重点值得先了解。`,
+      `关于${t}的一个实用视角，花几秒钟看清核心。`,
+      `想更清楚地认识${t}？这段内容帮你抓住重点。`
+    ];
+    const hook = hooks[v % hooks.length];
+    const body = d.charAt(0).toUpperCase() + d.slice(1) + "。";
+    const cta = `欢迎收藏本条内容，在评论区留下你的想法，并关注获取更多分享！`;
+    const desc = `${platName}内容分享：${t}。${body}${cta}`;
+    const title = `${t} — 重点整理与实用说明`;
+    return { hook, body, cta, title, desc, secHook: "开场钩子", secBody: "正文", secCta: "引导" };
+  }
+
+  if (lang === "ja") {
+    const hooks = [
+      `スワイプする前にチェック！${t}の大切なポイントを短くまとめました。`,
+      `${t}について知っておきたい要点をわかりやすくお伝えします。`,
+      `${t}の核心をすっきり整理しました。まずは最初の数秒からご覧ください。`
+    ];
+    const hook = hooks[v % hooks.length];
+    const body = d.charAt(0).toUpperCase() + d.slice(1) + "。";
+    const cta = `保存して見返せるようにし、コメントで感想や次のテーマもぜひ教えてください！`;
+    const desc = `${platName}向け解説：${t}。${body}${cta}`;
+    const title = `${t} — ポイント解説と実用メモ`;
+    return { hook, body, cta, title, desc, secHook: "フック", secBody: "本編", secCta: "CTA" };
+  }
+
+  // Default: Bahasa Indonesia
+  const hooks = isMarket || isBiz
+    ? [
+        `Cek dulu sebelum pilih ${t}! Ini detail utama yang perlu kamu tahu.`,
+        `Lagi cari ${t} untuk pemakaian sehari-hari? Lihat ulasan singkatnya.`,
+        `Biar tidak salah pilih ${t}, perhatikan fungsi dan keunggulannya di awal video.`
+      ]
+    : [
+        `Ada hal menarik tentang ${t} yang sering terlewat saat dilihat sekilas.`,
+        `Fakta singkat seputar ${t} yang membantu melihatnya dari sudut berbeda.`,
+        `Pahami inti dari ${t} lewat penjelasan ringkas berikut ini.`
+      ];
+  const hook = hooks[v % hooks.length];
+  const body = d.charAt(0).toUpperCase() + d.slice(1) + ".";
+  const cta = isMarket || isBiz
+    ? (isMarket
+      ? `Cek detail produk, voucher, dan promo menariknya di ${platName} sekarang sebelum kehabisan!`
+      : (platName === "Facebook"
+        ? `Klik tautan atau kirim pesan sekarang untuk info lengkap dan promo menariknya!`
+        : `Cek keranjang atau klik link di bio sekarang sebelum promo menariknya habis!`))
+    : (platName === "Shorts"
+      ? `Subscribe sekarang dan tulis di komentar topik apa lagi yang ingin dibahas!`
+      : `Simpan video ini biar nggak lupa, tulis pendapatmu di komentar, dan follow untuk konten lainnya!`);
+
+  const desc = isMarket || isBiz
+    ? `Informasi ${t} untuk ${platName}. ${body} ${cta}`
+    : `Pembahasan singkat seputar ${t} di ${platName}. ${body} ${cta}`;
+
+  const title = isMarket || isBiz
+    ? `${t} — ${isMarket ? "Detail & Keunggulan Produk" : "Panduan & Keunggulan Utama"}`
+    : `${t} — Penjelasan Singkat & Jelas`;
+
+  return { hook, body, cta, title, desc, secHook: "Hook", secBody: "Isi", secCta: "CTA" };
+}
+
+function generateAll(reset) {
+  const t = topicNow();
+  const isBiz = ctype === "bisnis";
+  const r = P_RULES[plat] || P_RULES.TikTok;
+  const d = detailNow(t, isBiz, r.isMarket, variantIdx);
+  const dur = vidMeta.has ? vidMeta.dur : 15;
+  const hEnd = dur <= 10 ? 3 : 4;
+  const bEnd = Math.max(hEnd + 3, dur - 4);
+
+  const pack = buildLocalizedPack(t, d, isBiz, r.isMarket, plat, dur, hEnd, bEnd, variantIdx);
+
+  const script =
+    `[00:00-00:0${hEnd} ${pack.secHook}] ${pack.hook}\n` +
+    `[00:0${hEnd}-00:${String(bEnd).padStart(2, "0")} ${pack.secBody}] ${pack.body}\n` +
+    `[00:${String(bEnd).padStart(2, "0")}-00:${String(dur).padStart(2, "0")} ${pack.secCta}] ${pack.cta}`;
+
+  const caption = plat === "Shorts"
+    ? `${t}: ${pack.body} #shorts`
+    : `${t} — ${pack.body} ${pack.cta}`;
+
+  const latinSlug = t.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim().split(/\s+/).filter(Boolean);
+  const baseMainTag = "#" + (latinSlug.slice(0, 2).join("") || (lang === "zh" ? "分享" : lang === "ja" ? "解説" : "konten"));
+  const roleTag = lang === "en" ? "#creator" : (lang === "ms" ? "#perkongsian" : (lang === "zh" ? "#干货" : (lang === "ja" ? "#おすすめ" : (isBiz || r.isMarket ? "#umkm" : "#edukasi"))));
+  const tagsArr = Array.from(new Set([
+    baseMainTag,
+    ...latinSlug.slice(0, 2).map((w) => "#" + w),
+    roleTag,
+    ...r.hExtra
+  ])).slice(0, r.hMax);
+
+  const kwArr = Array.from(new Set([
+    t,
+    `${t} ${plat}`,
+    lang === "en" ? `${t} guide` : (lang === "ms" ? `info ${t}` : (isBiz || r.isMarket ? `produk ${t}` : `bahasan ${t}`)),
+    plat.toLowerCase()
+  ]));
+
+  const map = {
+    hook: pack.hook,
+    script,
+    caption,
+    seoTitle: pack.title,
+    seoDesc: pack.desc,
+    hashtag: tagsArr.join(" "),
+    tags: kwArr.join(", ")
+  };
+
+  SPECS.forEach((s) => {
+    const el = document.getElementById("f-" + s.id);
+    el.value = map[s.id];
+    el.readOnly = true;
+    el.classList.remove("editing");
+    const eb = document.querySelector(`.eb[data-k="${s.id}"]`);
+    if (eb) eb.textContent = "Edit";
+    if (reset) prevScore[s.id] = null;
+    scoreField(s.id, Boolean(reset));
+  });
+}
+
+function scoreField(k, init) {
+  const val = document.getElementById("f-" + k).value.trim();
+  const tStr = topicNow().toLowerCase();
+  const kwOk = !tStr || val.toLowerCase().includes(tStr) || tStr.split(/\s+/).some((w) => w.length > 1 && val.toLowerCase().includes(w));
+  const r = P_RULES[plat] || P_RULES.TikTok;
+
+  let sc = 0;
+  let hint = "";
+  let meta = `${val.length} kar`;
+
+  if (!val) {
+    sc = 0;
+    hint = "Kosong.";
+  } else if (k === "hook") {
+    sc = (val.length >= 18 && val.length <= 150 ? 45 : 25) + (kwOk ? 30 : 10) + (/[?!！。？]|cek|lihat|simak|check|watch|重要|ポイント|semak|cari/i.test(val) ? 25 : 10);
+    hint = sc >= 76 ? "Hook jelas & pas." : "Jaga panjang pembuka pas, sertakan topik, & kalimat pembuka yang jelas.";
+  } else if (k === "script") {
+    sc = (val.length >= 60 ? 40 : 20) + (/00:|detik|hook|cta|正文|本編|body/i.test(val) ? 30 : 10) + (kwOk ? 30 : 10);
+    hint = sc >= 76 ? "Segmen & CTA jelas." : "Pastikan ada pembagian waktu/segmen, topik, dan ajakan.";
+  } else if (k === "caption") {
+    sc = (val.length >= 35 && val.length <= r.cMax ? 45 : 28) + (kwOk ? 30 : 10) + (/(cek|klik|simpan|komentar|follow|subscribe|promo|save|comment|check|semak|收藏|评论|保存|コメント)/i.test(val) ? 25 : 10);
+    hint = sc >= 76 ? `Pas untuk ${plat}.` : `Sesuaikan panjang di ${plat}, sertakan topik & ajakan.`;
+  } else if (k === "seoTitle") {
+    sc = (val.length >= 12 && val.length <= 85 ? 50 : 28) + (kwOk ? 50 : 15);
+    hint = sc >= 76 ? "Judul SEO bagus." : "Idealnya ringkas (12–85 kar) & memuat kata kunci topik.";
+  } else if (k === "seoDesc") {
+    sc = (val.length >= 40 && val.length <= 340 ? 50 : 28) + (kwOk ? 50 : 15);
+    hint = sc >= 76 ? "Deskripsi SEO kuat." : "Isi deskripsi jelas & memuat kata kunci topik.";
+  } else if (k === "hashtag") {
+    const hs = val.match(/#[^\s#]+/g) || [];
+    meta = `${hs.length} tagar`;
+    sc = (hs.length >= r.hMin && hs.length <= r.hMax ? 60 : 30) + (kwOk ? 40 : 15);
+    hint = sc >= 76 ? "Jumlah hashtag ideal." : `Pakai ${r.hMin}–${r.hMax} hashtag relevan.`;
+  } else if (k === "tags") {
+    const ts = val.split(",").map((x) => x.trim()).filter(Boolean);
+    meta = `${ts.length} tag`;
+    sc = (ts.length >= 3 && ts.length <= 12 ? 60 : 30) + (kwOk ? 40 : 15);
+    hint = sc >= 76 ? "Tag kata kunci baik." : "Isi 3–12 tag dipisah koma.";
+  }
+
+  sc = Math.max(0, Math.min(100, sc));
+  const b = document.getElementById("b-" + k);
+  b.className = "badge " + (sc <= 40 ? "r" : sc <= 75 ? "y" : "g");
+
+  let deltaStr = "";
+  if (!init && typeof prevScore[k] === "number" && prevScore[k] !== sc) {
+    const d = sc - prevScore[k];
+    deltaStr = d > 0 ? ` (+${d})` : ` (${d})`;
+  }
+  b.textContent = `${sc}/100${deltaStr}`;
+  prevScore[k] = sc;
+
+  document.getElementById("h-" + k).textContent = hint;
+  document.getElementById("m-" + k).textContent = meta;
+}
+
+async function copyVal(txt, okMsg) {
+  if (!txt) return toast("Kosong.");
+  try {
+    await navigator.clipboard.writeText(txt);
+    toast(okMsg);
+  } catch (e) {
+    toast("Salin manual dari kolom.");
+  }
+}
+
+function copyAll() {
+  const out = SPECS.map((s) => `[${s.title}]\n${document.getElementById("f-" + s.id).value.trim()}`).join("\n\n");
+  copyVal(out, "Semua bagian disalin!");
+}
+
+function onVideoChange(ev) {
+  const f = ev.target && ev.target.files ? ev.target.files[0] : null;
+  if (!f) return;
+  const clean = cleanSentence(f.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " "));
+  const tInp = document.getElementById("topicInp");
+  if (!tInp.value.trim() && clean) tInp.value = clean;
+
+  const probe = document.createElement("video");
+  probe.preload = "metadata";
+  const u = URL.createObjectURL(f);
+  probe.src = u;
+  probe.onloadedmetadata = () => {
+    const dur = isFinite(probe.duration) && probe.duration > 0 ? Math.max(5, Math.round(probe.duration)) : 15;
+    const orient = (probe.videoHeight || 1280) > (probe.videoWidth || 720) ? "9:16" : "16:9";
+    vidMeta = { has: true, name: f.name, topic: clean, dur, orient };
+    URL.revokeObjectURL(u);
+    const info = document.getElementById("vidInfo");
+    info.textContent = `Video: ${f.name} • ${dur} dtk • ${orient}`;
+    info.classList.remove("hidden");
+    generateAll(true);
+  };
+}
+
+function getHist() {
+  if (curUser) return (getUsers()[curUser] && getUsers()[curUser].hist) || [];
+  try { return JSON.parse(localStorage.getItem(G_KEY) || "[]"); } catch (e) { return []; }
+}
+function setHist(list) {
+  const cut = list.slice(0, 10);
+  if (curUser) {
+    const u = getUsers();
+    if (u[curUser]) { u[curUser].hist = cut; saveUsers(u); }
+  } else {
+    localStorage.setItem(G_KEY, JSON.stringify(cut));
+  }
+}
+function saveHist() {
+  const fields = {};
+  SPECS.forEach((s) => { fields[s.id] = document.getElementById("f-" + s.id).value; });
+  const list = getHist();
+  list.unshift({ topic: topicNow(), plat, ctype, lang, fields, at: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) });
+  setHist(list);
+  renderHist();
+  toast("Draf tersimpan!");
+}
+function renderHist() {
+  const list = getHist();
+  const box = document.getElementById("histList");
+  if (!list.length) { box.innerHTML = `<div class="meta" style="margin-top:6px;">Belum ada draf.</div>`; return; }
+  box.innerHTML = list.map((it, i) => (
+    `<div class="hist"><div><strong>${it.topic}</strong><div class="meta">${it.plat} • ${it.ctype} • ${LANG_LABELS[it.lang] || LANG_LABELS.id} • ${it.at}</div></div>` +
+    `<button type="button" class="p ldb" data-i="${i}" style="padding:5px 9px;font-size:12px;">Muat</button></div>`
+  )).join("");
+  box.querySelectorAll(".ldb").forEach((b) => b.addEventListener("click", () => {
+    const it = getHist()[parseInt(b.getAttribute("data-i") || "0", 10)];
+    if (!it) return;
+    document.getElementById("topicInp").value = it.topic || "";
+    setPlat(it.plat || "TikTok", false);
+    setCtype(it.ctype || "bisnis", false);
+    lang = it.lang || "id";
+    renderLangOptions();
+    SPECS.forEach((s) => {
+      const el = document.getElementById("f-" + s.id);
+      el.value = (it.fields && it.fields[s.id]) || "";
+      el.readOnly = true;
+      el.classList.remove("editing");
+      prevScore[s.id] = null;
+      scoreField(s.id, true);
+    });
+    toast("Draf dimuat!");
+  }));
+}
+
+function setPlat(p, regen) {
+  plat = p;
+  document.querySelectorAll("#platGroup .choice").forEach((b) => b.classList.toggle("active", b.getAttribute("data-p") === p));
+  if (regen) generateAll(false);
+}
+function setCtype(t, regen) {
+  ctype = t;
+  document.querySelectorAll("#typeGroup .choice").forEach((b) => b.classList.toggle("active", b.getAttribute("data-t") === t));
+  renderLangOptions();
+  if (regen) generateAll(false);
+}
+
+function openAuth(m) {
+  authMode = m;
+  const reg = m === "register";
+  document.getElementById("authTitle").textContent = reg ? "Daftar" : "Login";
+  document.getElementById("regWrap").classList.toggle("hidden", !reg);
+  document.getElementById("btnAuthSubmit").textContent = reg ? "Daftar" : "Masuk";
+  document.getElementById("btnSwitchAuth").textContent = reg ? "Login" : "Daftar";
+  document.getElementById("authModal").classList.remove("hidden");
+}
+function submitAuth() {
+  const u = document.getElementById("authUser").value.trim().toLowerCase();
+  const p = document.getElementById("authPass").value.trim();
+  const n = document.getElementById("regName").value.trim() || "Kreator";
+  if (!u || p.length < 4) return toast("Isi akun & sandi min. 4 karakter.");
+  const users = getUsers();
+  if (authMode === "register") {
+    if (users[u]) return toast("Akun sudah ada.");
+    users[u] = { u, p, n, hist: [] };
+    saveUsers(users);
+    loginOk(u);
+    document.getElementById("authModal").classList.add("hidden");
+    toast("Akun dibuat!");
+  } else {
+    if (!users[u] || users[u].p !== p) return toast("Akun atau sandi salah.");
+    loginOk(u);
+    document.getElementById("authModal").classList.add("hidden");
+    toast("Berhasil login!");
+  }
+}
+function loginOk(u) {
+  curUser = u;
+  localStorage.setItem(S_KEY, u);
+  document.getElementById("guestBar").classList.add("hidden");
+  document.getElementById("userBar").classList.remove("hidden");
+  document.getElementById("userLabel").textContent = (getUsers()[u] && getUsers()[u].n) || u;
+  renderHist();
+}
+function logoutOk() {
+  curUser = "";
+  localStorage.removeItem(S_KEY);
+  document.getElementById("userBar").classList.add("hidden");
+  document.getElementById("guestBar").classList.remove("hidden");
+  renderHist();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderFeatureCards();
+  renderLangOptions();
+  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+
+  document.getElementById("btnToggleLang").addEventListener("click", () => {
+    langDrawerOpen = !langDrawerOpen;
+    document.getElementById("langDrawer").classList.toggle("hidden", !langDrawerOpen);
+  });
+
+  document.querySelectorAll("#platGroup .choice").forEach((b) => b.addEventListener("click", () => setPlat(b.getAttribute("data-p"), true)));
+  document.querySelectorAll("#typeGroup .choice").forEach((b) => b.addEventListener("click", () => setCtype(b.getAttribute("data-t"), true)));
+  document.getElementById("vidInput").addEventListener("change", onVideoChange);
+  document.getElementById("btnGen").addEventListener("click", () => {
+    variantIdx += 1;
+    generateAll(false);
+    toast("Variasi baru diracik!");
+  });
+  document.getElementById("btnCopyAll").addEventListener("click", copyAll);
+  document.getElementById("btnSave").addEventListener("click", saveHist);
+  document.getElementById("btnClearHist").addEventListener("click", () => { setHist([]); renderHist(); });
+
+  document.getElementById("btnOpenLogin").addEventListener("click", () => openAuth("login"));
+  document.getElementById("btnOpenReg").addEventListener("click", () => openAuth("register"));
+  document.getElementById("btnCloseAuth").addEventListener("click", () => document.getElementById("authModal").classList.add("hidden"));
+  document.getElementById("btnSwitchAuth").addEventListener("click", () => openAuth(authMode === "login" ? "register" : "login"));
+  document.getElementById("btnAuthSubmit").addEventListener("click", submitAuth);
+  document.getElementById("btnLogout").addEventListener("click", logoutOk);
+
+  const saved = localStorage.getItem(S_KEY) || "";
+  if (saved && getUsers()[saved]) loginOk(saved);
+  renderHist();
+  generateAll(true);
+});
+  </script>
+</body>
+</html>
