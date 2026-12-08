@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audien MAX — Studio Naskah &amp; SEO</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 44 L29 18 L35 18 L46 44 L39.5 44 L37 37.5 L27 37.5 L24.5 44 Z M29 32 L35 32 L32 24 Z' fill='%23ffffff'/%3E%3Ccircle cx='49' cy='16' r='5.5' fill='%2310b981'/%3E%3C/svg%3E"
+  />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --accent: #10b981;
+      --drawer-bg: #111827;
+      --drawer-card: #1f2937;
+      --drawer-border: #374151;
+      --drawer-text: #f9fafb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 24px; }
+    header {
+      background: #0f172a; color: #fff; padding: 8px 12px;
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .menu-btn {
+      background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.2);
+      width: 30px; height: 30px; min-width: 30px; min-height: 30px; padding: 0; border-radius: 7px;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      flex: 0 0 30px;
+    }
+    .menu-btn span { display: block; width: 14px; height: 2px; background: #fff; border-radius: 99px; }
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: clamp(14px, 2vw, 16px); }
+    .brand svg { width: 24px; height: 24px; flex: 0 0 24px; border-radius: 6px; }
+    .header-status {
+      font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 120px;
+    }
+    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: clamp(8px, 2vw, 14px); }
+    .box, .item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: clamp(10px, 2vw, 14px); margin-bottom: 10px; position: relative;
+    }
+    h1, h2 { margin: 0 0 5px; font-size: clamp(13.5px, 1.9vw, 15px); font-weight: 800; }
+    .desc { margin: 0 0 8px; font-size: clamp(11.5px, 1.6vw, 12.5px); color: var(--muted); line-height: 1.4; }
+    label { display: block; font-size: 11.5px; font-weight: 700; margin: 8px 0 4px; color: #334155; }
+    input, textarea, select {
+      width: 100%; padding: 7px 9px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--soft); color: var(--text); font-size: clamp(12.5px, 1.7vw, 13.5px);
+    }
+    textarea { min-height: 68px; resize: vertical; line-height: 1.45; }
+    textarea[readonly] { background: #f8fafc; }
+    textarea.editing { background: #fff; border-color: var(--primary); }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 600px) {
+      .g2 { grid-template-columns: minmax(0, 1fr); }
+      .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 340px) {
+      .g3 { grid-template-columns: minmax(0, 1fr); }
+    }
+    button {
+      border: none; border-radius: 7px; padding: 5px 8px; font-size: 11px; line-height: 1.2;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      min-height: 28px; transition: opacity .15s ease;
+    }
+    button:active { opacity: .82; }
+    .p { background: var(--primary); color: #fff; }
+    .a { background: var(--accent); color: #052e16; }
+    .o { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .d { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .choice { background: var(--soft); color: #334155; border: 1px solid var(--border); width: 100%; }
+    .choice.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .kstyle.active { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+    .langbtn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .row > button { flex: 1 1 100px; }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-right: 92px; margin-bottom: 5px; }
+    .badge {
+      position: absolute; top: 9px; right: 9px; padding: 3px 8px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 800; border: 1px solid transparent;
+    }
+    .r { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    .y { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .g { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .meta { font-size: 10.5px; color: var(--muted); }
+    .note { margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: var(--soft); border: 1px dashed var(--border); font-size: 11.5px; color: #334155; }
+    .lang-drawer {
+      margin-top: 6px; padding: 8px; border-radius: 8px;
+      background: var(--soft); border: 1px solid var(--border);
+    }
+
+    /* Drawer Menu Garis Tiga di Kanan (~1/3 Lebar Layar, Rata Kiri Lurus ke Bawah Mengikuti Tombol "Daftar") */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,.65);
+      z-index: 45; display: flex; justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: 33.33vw; min-width: 124px; max-width: 248px; height: 100%;
+      background: var(--drawer-bg); color: var(--drawer-text);
+      border-left: 2px solid var(--accent);
+      padding: 10px 12px 10px 14px; overflow-y: auto;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
+      box-shadow: -8px 0 24px rgba(2,6,23,.45);
+    }
+    .drawer-top {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap;
+      padding-bottom: 6px; border-bottom: 1px solid var(--drawer-border); font-size: 12px; font-weight: 800;
+    }
+    .menu-col {
+      width: 100%;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
+    }
+    .auth-row {
+      width: 100%;
+      display: flex; align-items: center; justify-content: flex-start; gap: 6px; flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .auth-row button {
+      width: fit-content; max-width: 100%; min-width: 0; min-height: 0;
+      padding: 4px 8px; font-size: 10.5px; line-height: 1.2; font-weight: 800; border-radius: 6px;
+    }
+    .nav-label-btn {
+      width: fit-content; max-width: 100%; min-width: 0; min-height: 0;
+      background: transparent; color: var(--drawer-text); border: none;
+      padding: 2px 0; font-size: 11.5px; line-height: 1.25; font-weight: 800;
+      justify-content: flex-start; gap: 4px; border-radius: 0;
+    }
+    .nav-label-btn.open { color: var(--accent); }
+    .drawer-list {
+      width: 100%;
+      padding-left: 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    }
+    .single-line-btn {
+      width: fit-content; max-width: 100%; min-width: 0; min-height: 0;
+      white-space: nowrap; font-weight: 800; font-size: 10.5px; line-height: 1.2;
+      padding: 4px 7px; border-radius: 6px;
+      background: var(--drawer-card); color: #e2e8f0; border: 1px solid #475569;
+    }
+    .single-line-btn.active {
+      background: var(--accent); color: #052e16; border-color: var(--accent);
+    }
+    .two-line-btn {
+      width: fit-content; max-width: 100%; min-width: 0; min-height: 0;
+      display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      text-align: left; font-weight: 800; font-size: 10.5px; line-height: 1.18; padding: 4px 7px; border-radius: 6px;
+      background: var(--drawer-card); color: #e2e8f0; border: 1px solid #475569;
+    }
+    .two-line-btn.active {
+      background: var(--accent); color: #052e16; border-color: var(--accent);
+    }
+    .drawer-panel .o {
+      background: #273549; color: #f8fafc; border-color: #475569; font-weight: 800;
+    }
+    .drawer-panel .meta { color: #9ca3af; font-size: 10px; font-weight: 700; text-align: left; }
+
+    .toast {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 7px 12px; border-radius: 999px; font-size: 11.5px; z-index: 60;
+      max-width: calc(100vw - 20px); text-align: center;
+    }
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,.55);
+      display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 50;
+    }
+    .modal { background: #fff; border-radius: 12px; padding: 14px; width: 100%; max-width: 340px; }
+    .hist {
+      width: 100%;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 6px 8px; border: 1px solid var(--border); border-radius: 7px;
+      margin-top: 6px; background: #fff; flex-wrap: wrap;
+    }
+    .drawer-panel .hist {
+      background: var(--drawer-card); border-color: var(--drawer-border); color: #f9fafb;
+      padding: 5px 6px; gap: 4px; margin-top: 0;
+    }
+    .drawer-panel .hist button {
+      width: fit-content; max-width: 100%; min-width: 0; min-height: 0;
+      padding: 3px 6px; font-size: 10px; font-weight: 800; border-radius: 5px;
+    }
+    .hist-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#1e293b" />
+          <path d="M18 44 L29 18 L35 18 L46 44 L39.5 44 L37 37.5 L27 37.5 L24.5 44 Z M29 32 L35 32 L32 24 Z" fill="#ffffff" />
+          <circle cx="49" cy="16" r="5.5" fill="#10b981" />
+        </svg>
+        <span>Audien MAX</span>
+      </div>
+      <span class="header-status" id="headerAccountText">Tamu</span>
+    </div>
+    <div class="header-right">
+      <button type="button" class="menu-btn" id="btnOpenMenu" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Panel Menu Garis Tiga -->
+  <div class="drawer-backdrop hidden" id="navDrawer">
+    <aside class="drawer-panel" aria-label="Menu">
+      <div class="drawer-top">
+        <span>Menu</span>
+        <button type="button" class="o" id="btnCloseMenu" style="min-height:0;padding:3px 7px;font-size:10.5px;">Tutup</button>
+      </div>
+
+      <div class="menu-col">
+        <div id="guestMenuActions" class="auth-row">
+          <button type="button" class="a" id="btnMenuDaftar">Daftar</button>
+          <button type="button" class="p" id="btnMenuMasuk">Login</button>
+        </div>
+
+        <div id="userMenuActions" class="hidden" style="width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;">
+          <span style="font-size:11px;font-weight:800;word-break:break-word;text-align:left;" id="userLabel"></span>
+          <button type="button" class="o" id="btnLogout" style="width:fit-content;min-height:0;padding:3px 7px;font-size:10.5px;">Keluar</button>
+        </div>
+
+        <!-- Type Kreator -->
+        <button type="button" class="nav-label-btn" id="btnNavTypeKreator">
+          <span>Type Kreator</span>
+          <span id="caretType">▾</span>
+        </button>
+        <div class="drawer-list hidden" id="subTypeKreator">
+          <button type="button" class="single-line-btn active" data-t="konten">Kreator Konten</button>
+          <button type="button" class="two-line-btn" data-t="bisnis">
+            <span>Kreator Bisnis</span>
+            <span>/ Affiliate</span>
+          </button>
+        </div>
+
+        <!-- Draf -->
+        <button type="button" class="nav-label-btn" id="btnNavDraf">
+          <span>Draf</span>
+          <span id="caretDraf">▾</span>
+        </button>
+        <div class="drawer-list hidden" id="subDraf">
+          <div class="meta" id="drawerDraftCount">0 / 10</div>
+          <div id="drawerHistPreview" style="width:100%;display:flex;flex-direction:column;gap:5px;"></div>
+          <div style="display:flex;justify-content:flex-start;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="o" id="btnDrawerClearDrafts" style="width:fit-content;min-height:0;padding:3px 6px;font-size:10px;">Hapus Semua</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <main class="wrap">
+    <section class="box">
+      <h1>1. Platform, Bahasa &amp; Video / Topik</h1>
+      <p class="desc">Susunan Hook, Naskah, dan CTA utuh sesuai durasi (15, 30, 45, atau 60 detik) di tiap bahasa.</p>
+
+      <label>Platform</label>
+      <div class="g3" id="platGroup">
+        <button type="button" class="choice active" data-p="TikTok">TikTok</button>
+        <button type="button" class="choice" data-p="Instagram">Instagram</button>
+        <button type="button" class="choice" data-p="Facebook">Facebook</button>
+        <button type="button" class="choice" data-p="Shorts">Shorts</button>
+        <button type="button" class="choice" data-p="Shopee">Shopee</button>
+        <button type="button" class="choice" data-p="Tokopedia">Tokopedia</button>
+      </div>
+
+      <div id="kontenStyleWrap">
+        <label>Gaya Konten</label>
+        <div class="g3" id="kontenStyleGroup">
+          <button type="button" class="choice kstyle active" data-ks="psikologi">Psychology</button>
+          <button type="button" class="choice kstyle" data-ks="storytelling">Storytelling</button>
+          <button type="button" class="choice kstyle" data-ks="tutorial">Tutorial</button>
+          <button type="button" class="choice kstyle" data-ks="review">Review</button>
+          <button type="button" class="choice kstyle" data-ks="animasi">Animasi</button>
+        </div>
+      </div>
+
+      <label>Bahasa</label>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="o" id="btnToggleLang">Pilih Bahasa</button>
+        <span class="meta" id="activeLangText">Aktif: Bahasa Indonesia</span>
+      </div>
+
+      <div class="lang-drawer hidden" id="langDrawer">
+        <div class="g2" id="langOptionsGroup"></div>
+      </div>
+
+      <div class="g2">
+        <div>
+          <label for="vidInput">Video</label>
+          <input type="file" id="vidInput" accept="video/*" />
+        </div>
+        <div>
+          <label for="topicInp">Topik / Produk</label>
+          <input type="text" id="topicInp" placeholder="Contoh: Sambal bawang / Kebiasaan menunda pekerjaan" />
+        </div>
+      </div>
+
+      <div id="vidInfo" class="note hidden"></div>
+
+      <label for="detailInp">Poin Utama</label>
+      <textarea id="detailInp" placeholder="Poin penting atau inti bahasan."></textarea>
+
+      <div>
+        <label for="durSelect">Durasi</label>
+        <select id="durSelect">
+          <option value="15" selected>15 detik</option>
+          <option value="30">30 detik</option>
+          <option value="45">45 detik</option>
+          <option value="60">60 detik</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <button type="button" class="p" id="btnGen">Variasi</button>
+        <button type="button" class="a" id="btnCopyAll">Salin Semua</button>
+        <button type="button" class="o" id="btnSave">Simpan Draf</button>
+      </div>
+    </section>
+
+    <div id="cardsArea"></div>
+  </main>
+
+  <div class="backdrop hidden" id="authModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="authTitle" style="margin:0;">Login</h2>
+        <button type="button" class="o" id="btnCloseAuth">Tutup</button>
+      </div>
+      <div id="regWrap" class="hidden">
+        <label for="regName">Nama</label>
+        <input type="text" id="regName" placeholder="Nama" />
+      </div>
+      <label for="authUser">Akun / Email</label>
+      <input type="text" id="authUser" placeholder="akun@email.com" />
+      <label for="authPass">Sandi</label>
+      <input type="password" id="authPass" placeholder="Min. 4 karakter" />
+      <div class="row">
+        <button type="button" class="p" id="btnAuthSubmit" style="flex:1;">Login</button>
+        <button type="button" class="o" id="btnSwitchAuth">Daftar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+// @ts-nocheck
+const U_KEY = "am_lite_users_v19";
+const S_KEY = "am_lite_session_v19";
+const G_KEY = "am_lite_guest_v19";
+const MAX_DRAFTS = 10;
+
+const BUSINESS_BY_LANG = {
+  id: {
+    defaultTopic: "Sambal bawang",
+    durations: {
+      15: {
+        hook: "[0–3d] Pecinta pedas wajib tahu! Sambal bawang ini bisa bikin menu harian makin berselera.",
+        body: "[3–12d] Racikan cabai dan bumbu pilihan memberi rasa pedas nikmat yang pas untuk nasi hangat dan lauk rumahan. Praktis disajikan kapan saja tanpa repot mengulek.",
+        cta: "[12–15d] Klik tautan produk sekarang dan lengkapi meja makan Anda!"
+      },
+      30: {
+        hook: "[0–4d] Pecinta pedas wajib tahu! Sambal bawang ini bikin hidangan sederhana terasa lebih istimewa.",
+        body: "[4–25d] Dibuat dari cabai dan bahan berkualitas, sambal ini menghadirkan rasa pedas nikmat dengan perpaduan bumbu menggugah selera. Cocok untuk ayam goreng, ikan bakar, sayur rebus, hingga nasi hangat, serta praktis disajikan tanpa repot membuat sambal sendiri.",
+        cta: "[25–30d] Coba klik tautan produk sekarang dan temukan sambal favorit baru untuk hidangan Anda!"
+      },
+      45: {
+        hook: "[0–5d] Pecinta pedas wajib tahu! Sambal bawang ini bisa bikin hidangan sederhana terasa lebih istimewa.",
+        body: "[5–38d] Dibuat dari pilihan cabai dan bahan berkualitas, sambal ini menghadirkan cita rasa pedas yang nikmat dengan perpaduan bumbu yang menggugah selera. Cocok dinikmati bersama ayam goreng, ikan bakar, nasi hangat, sayur rebus, maupun berbagai hidangan favorit keluarga. Praktis disajikan, sehingga Anda tidak perlu repot membuat sambal sendiri setiap kali ingin menikmati makanan pedas.",
+        cta: "[38–45d] Coba aja klik tautan produk sekarang dan temukan sambal favorit baru untuk menemani hidangan Anda!"
+      },
+      60: {
+        hook: "[0–5d] Pecinta pedas wajib tahu! Sambal bawang ini bisa bikin hidangan sederhana terasa lebih istimewa. Sambal ini bisa jadi menu favorit baru di meja makan Anda!",
+        body: "[5–52d] Dibuat dari pilihan cabai dan bahan berkualitas, sambal ini menghadirkan cita rasa pedas yang nikmat dengan perpaduan bumbu yang menggugah selera.\nCocok dinikmati bersama ayam goreng, ikan bakar, nasi hangat, sayur rebus, maupun berbagai hidangan favorit keluarga.\nPraktis disajikan, sehingga Anda tidak perlu repot membuat sambal sendiri setiap kali ingin menikmati makanan pedas.",
+        cta: "[52–60d] Coba aja klik tautan produk sekarang! Dan temukan sambal favorit baru untuk menemani hidangan Anda!"
+      }
+    },
+    seoTitle: "Sambal Bawang Pedas dan Praktis untuk Teman Makan Sehari-hari!",
+    seoDesc: "Sedang mencari sambal rumahan dengan cita rasa pedas dan nikmat? Coba sambal bawang pedas ini aja, cocok banget buat melengkapi hidangan rumahan, mulai dari ayam goreng, ikan bakar, sayur rebus, hingga nasi hangat. Pilihan praktis untuk Anda yang menyukai makanan pedas. Temukan produk dan informasi selengkapnya melalui tautan yang tersedia.",
+    hashtag: "#SambalBawang #SambalRumahan #SambalPedas #PedasnyaAsli #MakananEnak #KulinerIndonesia",
+    tags: "sambal bawang, sambal rumahan, sambal pedas, sambal pedas asli, sambal enak, sambal Indonesia, kuliner Indonesia, sambal untuk lauk, makanan pedas, rekomendasi makanan, produk UMKM"
+  },
+  ms: {
+    defaultTopic: "Sambal bawang buatan rumah",
+    durations: {
+      15: {
+        hook: "[0–3d] Peminat pedas mesti cuba! Sambal bawang ini jadikan hidangan ringkas lebih menyelerakan.",
+        body: "[3–12d] Gabungan cili dan bahan terpilih memberi rasa pedas sedap untuk nasi panas dan lauk harian. Mudah dihidangkan tanpa perlu menumbuk sambal sendiri.",
+        cta: "[12–15d] Klik pautan produk sekarang untuk hidangan harian anda!"
+      },
+      30: {
+        hook: "[0–4d] Peminat pedas mesti cuba! Sambal bawang ini boleh jadikan hidangan ringkas terasa lebih istimewa.",
+        body: "[4–25d] Diperbuat daripada cili dan bahan terpilih, sambal ini memberikan rasa pedas yang sedap dengan gabungan bahan membangkitkan selera. Sesuai bersama ayam goreng, ikan bakar, nasi panas dan sayur rebus, serta mudah dihidangkan pada bila-bila masa.",
+        cta: "[25–30d] Cuba klik pautan produk sekarang dan temui sambal kegemaran baharu untuk anda!"
+      },
+      45: {
+        hook: "[0–5d] Peminat pedas mesti cuba! Sambal bawang ini boleh jadikan hidangan ringkas terasa lebih istimewa.",
+        body: "[5–38d] Diperbuat daripada cili dan bahan terpilih, sambal ini memberikan rasa pedas yang sedap dengan gabungan bahan yang membangkitkan selera. Sesuai dimakan bersama ayam goreng, ikan bakar, nasi panas, sayur rebus dan pelbagai hidangan keluarga. Mudah dihidangkan supaya anda tidak perlu bersusah payah menumbuk sambal setiap kali mahu menikmati rasa pedas.",
+        cta: "[38–45d] Cuba klik pautan produk sekarang dan temui sambal kegemaran baharu untuk melengkapkan hidangan harian anda!"
+      },
+      60: {
+        hook: "[0–5d] Peminat pedas mesti cuba! Sambal bawang ini boleh jadikan hidangan ringkas terasa lebih istimewa. Mudah jadi pilihan kegemaran di meja makan anda!",
+        body: "[5–52d] Diperbuat daripada cili dan bahan terpilih, sambal ini memberikan rasa pedas yang sedap dengan gabungan bahan yang membangkitkan selera.\nSesuai dimakan bersama ayam goreng, ikan bakar, nasi panas, sayur rebus dan pelbagai hidangan keluarga.\nMudah dihidangkan supaya anda tidak perlu bersusah payah menumbuk sambal setiap kali mahu menikmati rasa pedas.",
+        cta: "[52–60d] Cuba klik pautan produk sekarang! Temui sambal kegemaran baharu untuk melengkapkan hidangan harian anda!"
+      }
+    },
+    seoTitle: "Sambal Bawang Pedas dan Praktikal untuk Hidangan Harian!",
+    seoDesc: "Mencari sambal buatan rumah yang pedas dan menyelerakan? Sambal bawang ini sesuai melengkapkan hidangan harian seperti ayam goreng, ikan bakar, sayur rebus dan nasi panas. Pilihan mudah untuk pencinta rasa pedas. Lihat butiran produk melalui pautan yang disediakan.",
+    hashtag: "#SambalBawang #SambalHomemade #SambalPedas #MakananSedap #HidanganHarian #ProdukTempatan",
+    tags: "sambal bawang, sambal homemade, sambal pedas, sambal sedap, lauk nasi panas, makanan pedas, produk tempatan, perniagaan kecil, pilihan hidangan, ulasan makanan"
+  }
+};
+
+const CONTENT_BY_LANG = {
+  id: {
+    psikologi: {
+      label: "Psychology",
+      durations: {
+        15: {
+          hook: "[0–3d] Kenapa kita sering menunda pekerjaan padahal waktu terus berjalan?",
+          body: "[3–12d] Tidak selalu karena malas, mungkin tugasnya terasa sulit. Cobalah mulai dari langkah kecil ini lima menit untuk memicu dopamin otak agar terus bergerak.",
+          cta: "[12–15d] Pernah mengalaminya? Tulis di komentar dan ikuti untuk insight lainnya."
+        },
+        30: {
+          hook: "[0–4d] Kenapa kita sering menunda pekerjaan, padahal tahu waktu terus berjalan?",
+          body: "[4–25d] Menunda tidak selalu malas. Saat tugas berat atau membingungkan, otak merasa lelah lalu mencari hiburan instan yang memicu respons dopamin sesaat. Solusinya, selesaikan tugas besar dengan memulainya dari satu langkah kecil selama lima menit.",
+          cta: "[25–30d] Pernah mengalami hal seperti ini? Bagikan di komentar dan ikuti akun ini."
+        },
+        45: {
+          hook: "[0–5d] Kenapa kita sering menunda pekerjaan, padahal tahu waktu terus berjalan?",
+          body: "[5–38d] Menunda pekerjaan sering dianggap tanda kemalasan, padahal penyebabnya tidak selalu sesederhana itu. Terkadang kita menunda karena tugas terasa terlalu berat, takut salah, atau bingung memulai dari mana. Saat terasa sulit, otak cenderung mencari kenyamanan instan dan menunda hal penting. Mulailah dengan satu langkah kecil selama lima menit agar tekanan berkurang.",
+          cta: "[38–45d] Pernah mengalami hal seperti ini? Bagikan pengalaman Anda di kolom komentar dan ikuti akun ini untuk pembahasan menarik lainnya."
+        },
+        60: {
+          hook: "[0–5d] Kenapa kita sering menunda pekerjaan, padahal tahu waktu terus berjalan?",
+          body: "[5–52d] Menunda pekerjaan sering dianggap sebagai tanda kemalasan. Padahal, penyebabnya tidak selalu sesederhana itu.\nTerkadang, seseorang menunda karena merasa tugas yang dihadapi terlalu berat, takut melakukan kesalahan, atau tidak tahu harus memulai dari mana.\nKetika sebuah pekerjaan terasa sulit, otak cenderung mencari aktivitas lain yang memberikan kenyamanan lebih cepat.\nAkibatnya, kita memilih hal-hal kecil yang terasa menyenangkan, sementara pekerjaan penting terus tertunda.\nNamun, ada satu cara sederhana untuk mengatasinya. Jangan memaksakan diri menyelesaikan semuanya sekaligus. Mulailah dengan satu langkah kecil, bahkan jika hanya membutuhkan waktu lima menit, karena bagian tersulit sering kali ada pada memulainya.",
+          cta: "[52–60d] Pernah mengalami hal seperti ini? Bagikan pengalaman Anda di kolom komentar, dan jangan lupa ikuti akun ini untuk mendapatkan lebih banyak pembahasan menarik lainnya."
+        }
+      },
+      seoTitle: "Mengapa Kita Sering Menunda Pekerjaan? Ini Penjelasan Psikologinya!",
+      seoDesc: "Mengapa kita sering menunda pekerjaan meskipun memiliki cukup waktu untuk menyelesaikannya? Kebiasaan ini ternyata berkaitan dengan cara otak merespons tugas yang sulit, rasa takut gagal, dan keinginan mendapatkan kenyamanan instan. Pelajari penyebab kebiasaan menunda pekerjaan dan bagaimana cara sederhana untuk mulai mengatasinya.",
+      hashtag: "#Psikologi #PengembanganDiri #KebiasaanProduktif #FaktaPsikologi #MotivasiHidup #Edukasi",
+      tags: "psikologi manusia, kebiasaan menunda pekerjaan, procrastination, penyebab menunda pekerjaan, cara mengatasi malas, produktivitas, pengembangan diri, fakta psikologi, motivasi hidup, edukasi psikologi"
+    },
+    storytelling: {
+      label: "Storytelling",
+      durations: {
+        15: {
+          hook: "[0–3d] Bermula dari modal kecil dan mimpi sederhana, perjuangannya jadi inspirasi.",
+          body: "[3–12d] Meski awalnya sepi pembeli, ia terus memperbaiki rasa dan pelayanan setiap hari. Perlahan kepercayaan pelanggan tumbuh lewat konsistensi.",
+          cta: "[12–15d] Menurut Anda, apa kunci memulai usaha: modal, berani, atau konsisten?"
+        },
+        30: {
+          hook: "[0–4d] Dulu ia hanya punya sedikit uang dan mimpi. Kini perjuangannya menginspirasi.",
+          body: "[4–25d] Setiap pagi ia menyiapkan dagangan dengan peralatan sederhana. Walau awalnya pembeli nyaris tak ada, ia terus memperbaiki rasa dan pelayanan. Pelan-pelan pelanggan kembali datang berkat kesabaran dan konsistensi.",
+          cta: "[25–30d] Menurut Anda, apa yang paling penting saat membangun usaha dari nol?"
+        },
+        45: {
+          hook: "[0–5d] Dulu, dia hanya punya sedikit uang dan sebuah mimpi. Sekarang, perjuangannya menjadi cerita yang menginspirasi.",
+          body: "[5–38d] Setiap pagi sebelum kebanyakan orang memulai aktivitas, ia sudah menyiapkan dagangan dengan peralatan seadanya. Awalnya pembeli hampir tidak ada dan hasil belum cukup menutup biaya. Namun ia tidak menyerah; ia memperbaiki rasa, meningkatkan pelayanan, dan memahami kebutuhan pelanggan hingga kepercayaan perlahan tumbuh.",
+          cta: "[38–45d] Menurut Anda, apa hal terpenting dalam membangun usaha dari nol: modal, keberanian, atau konsistensi? Tulis di komentar!"
+        },
+        60: {
+          hook: "[0–5d] Dulu, dia hanya punya sedikit uang dan sebuah mimpi. Sekarang, perjuangannya menjadi cerita yang menginspirasi.",
+          body: "[5–52d] Setiap pagi, sebelum kebanyakan orang memulai aktivitasnya, seorang pria sudah sibuk menyiapkan dagangannya. Usahanya tidak besar, hanya sebuah tempat sederhana dengan peralatan seadanya.\nPada awalnya, pembeli hampir tidak ada, bahkan terkadang hasilnya belum cukup menutup biaya.\nNamun, dia tidak langsung menyerah. Setiap hari dia memperbaiki rasa, meningkatkan pelayanan, dan memahami kebutuhan pelanggan.\nPerlahan, pelanggan mulai datang kembali dan kepercayaan tumbuh. Membangun usaha ternyata bertumpu pada kesabaran, konsistensi, dan keberanian untuk terus belajar.",
+          cta: "[52–60d] Menurut Anda, apa hal terpenting dalam membangun usaha dari nol: modal, keberanian, atau konsistensi? Tulis pendapat Anda di komentar!"
+        }
+      },
+      seoTitle: "Kisah Perjuangan Memulai Usaha dari Nol, Kecil Bukan Berarti Tidak Bisa Sukses.",
+      seoDesc: "Kisah inspiratif perjuangan membangun usaha kecil dari nol. Berawal dari keterbatasan modal, minimnya pelanggan, dan berbagai tantangan, seorang pengusaha kecil terus berusaha mengembangkan bisnisnya. Cerita ini menggambarkan pentingnya konsistensi, kesabaran, pelayanan pelanggan, dan keberanian dalam memulai usaha kecil.",
+      hashtag: "#StorytellingIndonesia #KisahInspiratif #PerjuanganUsaha #UsahaDariNol #MotivasiBisnis #UMKMIndonesia #CeritaInspiratif",
+      tags: "kisah inspiratif, cerita perjuangan usaha, usaha dari nol, perjuangan UMKM, kisah pengusaha kecil, motivasi bisnis, cerita inspiratif Indonesia, membangun usaha, perjalanan bisnis, konsistensi dalam usaha"
+    },
+    tutorial: {
+      label: "Tutorial",
+      durations: {
+        15: {
+          hook: "[0–3d] Keran air penuh kerak putih? Bersihkan dengan cara sederhana ini.",
+          body: "[3–12d] Tempelkan kain lembut yang sudah dibasahi cairan pembersih sesuai petunjuk, usap perlahan tanpa benda tajam, lalu bilas dan keringkan dengan microfiber.",
+          cta: "[12–15d] Simpan panduan ini dan ikuti untuk tips rumah tangga lainnya!"
+        },
+        30: {
+          hook: "[0–4d] Keran air mulai kusam dan penuh kerak? Coba cara sederhana ini.",
+          body: "[4–25d] Siapkan kain lembut, air hangat, dan pembersih kerak yang aman bagi bahan keran. Basahi kain, tempelkan pada bagian berkerak, gosok perlahan tanpa alat abrasif, lalu bilas dan lap dengan microfiber.",
+          cta: "[25–30d] Simpan video ini sebagai panduan di rumah dan ikuti akun ini!"
+        },
+        45: {
+          hook: "[0–5d] Keran air mulai kusam dan penuh kerak? Coba cara sederhana ini untuk membersihkannya!",
+          body: "[5–38d] Kerak putih muncul akibat endapan mineral air. Siapkan kain lembut, air hangat, dan pembersih kerak sesuai bahan keran. Tempelkan kain yang sudah diberi cairan pembersih, gosok perlahan tanpa benda tajam, lalu bilas bersih dan keringkan dengan kain microfiber. Selalu cek petunjuk perawatan sebelum memakai pembersih.",
+          cta: "[38–45d] Simpan video ini sebagai panduan membersihkan keran di rumah dan ikuti untuk tips praktis lainnya!"
+        },
+        60: {
+          hook: "[0–5d] Keran air mulai kusam dan penuh kerak? Coba cara sederhana ini untuk membersihkannya!",
+          body: "[5–52d] Kerak putih pada keran air biasanya muncul akibat endapan mineral dari air. Jika dibiarkan, tampilannya bisa membuat keran terlihat kusam dan kurang terawat.\nUntuk membersihkannya, siapkan kain lembut, air hangat, dan cairan pembersih kerak yang sesuai dengan bahan keran.\nBasahi kain menggunakan cairan pembersih sesuai petunjuk, tempelkan pada bagian berkerak, lalu gosok perlahan tanpa benda tajam atau bahan abrasif.\nSetelah itu, bilas hingga bersih dan keringkan menggunakan kain microfiber, sambil tetap memeriksa petunjuk perawatan permukaan keran.",
+          cta: "[52–60d] Simpan video ini sebagai panduan membersihkan keran di rumah. Ikuti akun ini untuk mendapatkan lebih banyak tips praktis dan solusi kebutuhan sehari-hari!"
+        }
+      },
+      seoTitle: "Cara Membersihkan Kerak Keran Air dengan Mudah agar Kembali Bersih",
+      seoDesc: "Keran air berkerak dan terlihat kusam? Pelajari cara membersihkan kerak pada keran air menggunakan metode sederhana dan peralatan yang tepat. Panduan ini membahas langkah membersihkan endapan mineral, penggunaan kain lembut, serta cara merawat permukaan keran agar tetap bersih.",
+      hashtag: "#CaraMembersihkanKeran #TipsRumahTangga #TutorialRumah #KerakKeran #TipsKebersihan #DIYIndonesia #PanduanPraktis",
+      tags: "cara membersihkan keran air, cara menghilangkan kerak keran, membersihkan kerak putih pada keran, tips membersihkan kamar mandi, tutorial rumah tangga, tips kebersihan rumah, cara merawat keran, DIY rumah tangga"
+    },
+    review: {
+      label: "Review",
+      durations: {
+        15: {
+          hook: "[0–3d] Botol minum stainless steel tampak praktis—cocok untuk harian?",
+          body: "[3–12d] Model vakum menahan suhu lebih lama, tetapi cek juga kerapatan tutup, kemudahan mencuci bagian dalam, berat, dan potensi bocor sebelum memilih.",
+          cta: "[12–15d] Bandingkan spesifikasinya dulu dan tulis pilihanmu di komentar!"
+        },
+        30: {
+          hook: "[0–4d] Botol minum stainless steel memang praktis. Cocok untuk kebutuhan harian?",
+          body: "[4–25d] Botol stainless steel tahan lama dengan beragam ukuran dan desain. Versi vakum menjaga suhu lebih lama, namun periksa juga kualitas tutup, kemudahan membersihkan bagian dalam, berat, dan ketahanan bocor agar sesuai aktivitas harian.",
+          cta: "[25–30d] Sedang mencari botol minum harian? Bagikan pendapatmu di komentar!"
+        },
+        45: {
+          hook: "[0–5d] Botol minum stainless steel memang terlihat praktis. Tapi, apakah benar cocok untuk kebutuhan sehari-hari?",
+          body: "[5–38d] Botol stainless steel menjadi pilihan umum karena daya tahannya dan variasi kapasitasnya. Konstruksi vakum membantu mempertahankan suhu lebih lama dibanding botol biasa, meski tiap produk punya performa berbeda. Pastikan juga memeriksa kualitas tutup, kemudahan mencuci bagian dalam, berat, serta risiko kebocoran sebelum membeli.",
+          cta: "[38–45d] Sedang mencari botol minum untuk aktivitas sehari-hari? Bandingkan spesifikasi dan ulasan dahulu lalu tulis pendapat Anda di komentar!"
+        },
+        60: {
+          hook: "[0–5d] Botol minum stainless steel memang terlihat praktis. Tapi, apakah benar cocok untuk kebutuhan sehari-hari?",
+          body: "[5–52d] Jika Anda sedang mencari botol minum untuk aktivitas sehari-hari, botol stainless steel bisa menjadi salah satu pilihan karena daya tahannya serta variasi desain dan kapasitas.\nPada produk dengan konstruksi vakum, suhu minuman dapat dipertahankan lebih lama dibandingkan botol biasa, meski kemampuannya tidak selalu sama.\nPerhatikan juga kualitas tutup, kemudahan membersihkan bagian dalam, kapasitas, berat, dan potensi kebocoran.\nPilih botol yang paling sesuai dengan aktivitas dan kebutuhan Anda, bukan sekadar melihat desainnya.",
+          cta: "[52–60d] Sedang mencari botol minum untuk aktivitas sehari-hari? Bandingkan spesifikasi dan ulasan produk terlebih dahulu sebelum menentukan pilihan. Bagikan pendapat Anda di kolom komentar!"
+        }
+      },
+      seoTitle: "Review Botol Minum Stainless Steel: Kelebihan dan Hal yang Perlu Diperhatikan",
+      seoDesc: "Review botol minum stainless steel untuk kebutuhan sehari-hari. Ketahui kelebihan material stainless steel, perbedaan botol biasa dengan botol berinsulasi vakum, serta hal penting yang perlu diperiksa sebelum membeli.",
+      hashtag: "#ReviewProduk #BotolMinum #StainlessSteel #ReviewBarang #RekomendasiProduk #UlasanProduk #BelanjaCerdas",
+      tags: "review botol minum, botol minum stainless steel, kelebihan botol stainless steel, review perlengkapan sehari hari, botol minum tahan panas, botol minum tahan dingin, tips memilih botol minum, ulasan produk"
+    },
+    animasi: {
+      label: "Animasi",
+      durations: {
+        15: {
+          hook: "[0–3d] Satu botol plastik dibuang sembarangan bisa memicu dampak lebih luas.",
+          body: "[3–12d] Saat terbawa aliran air ke laut, pecahan plastik dapat berdampak pada satwa laut. Kurangi plastik sekali pakai dan buang sampah pada tempatnya.",
+          cta: "[12–15d] Mulai dari kebiasaan kecil dan bagikan video ini!"
+        },
+        30: {
+          hook: "[0–4d] Satu botol plastik yang dibuang sembarangan bisa menjadi awal masalah besar.",
+          body: "[4–25d] Botol plastik yang terbawa aliran air hingga ke laut dapat terurai menjadi potongan kecil dan membahayakan satwa laut. Karena penguraiannya lama, kurangi plastik sekali pakai, gunakan kembali barang layak, dan buang sampah pada tempatnya.",
+          cta: "[25–30d] Mulai dari satu kebiasaan kecil dan bagikan agar makin peduli!"
+        },
+        45: {
+          hook: "[0–5d] Satu botol plastik yang kita buang sembarangan bisa menjadi awal dari masalah yang jauh lebih besar.",
+          body: "[5–38d] Botol plastik yang dibuang sembarangan dapat terbawa hujan ke selokan, sungai, dan laut. Di laut, potongan plastik dapat berdampak pada satwa laut sementara proses penguraiannya memakan waktu lama. Mengurangi plastik sekali pakai, memakai ulang barang layak, dan membuang sampah pada tempatnya membantu menjaga lingkungan.",
+          cta: "[38–45d] Mulailah dari satu kebiasaan kecil: kurangi plastik sekali pakai dan bagikan video ini agar semakin banyak orang peduli!"
+        },
+        60: {
+          hook: "[0–5d] Satu botol plastik yang kita buang sembarangan bisa menjadi awal dari masalah yang jauh lebih besar.",
+          body: "[5–52d] Bayangkan sebuah botol plastik yang dibuang begitu saja setelah digunakan. Awalnya benda itu tampak seperti sampah biasa.\nNamun, ketika terbawa hujan menuju selokan, sungai, dan akhirnya laut, dampaknya menjadi jauh lebih luas.\nDi lautan, plastik dapat terurai menjadi potongan kecil dan membahayakan kehidupan satwa laut.\nKarena plastik membutuhkan waktu lama untuk terurai, mengurangi plastik sekali pakai, menggunakan kembali barang layak, dan membuang sampah pada tempatnya menjadi langkah penting bagi masa depan.",
+          cta: "[52–60d] Mulailah dari satu kebiasaan kecil. Kurangi plastik sekali pakai dan bagikan video ini agar semakin banyak orang peduli terhadap lingkungan!"
+        }
+      },
+      seoTitle: "Dampak Sampah Plastik terhadap Laut dan Kehidupan Satwa Laut",
+      seoDesc: "Bagaimana sampah plastik mencemari laut dan mengancam kehidupan satwa laut? Melalui animasi edukasi ini, pelajari perjalanan sampah plastik dari lingkungan sekitar menuju sungai dan lautan serta pentingnya mengurangi plastik sekali pakai.",
+      hashtag: "#AnimasiEdukasi #SampahPlastik #PencemaranLaut #LingkunganHidup #EdukasiLingkungan #FaktaLingkungan #VisualStorytelling",
+      tags: "dampak sampah plastik, pencemaran laut, bahaya sampah plastik, sampah plastik di laut, dampak plastik terhadap satwa laut, animasi edukasi, animasi lingkungan, edukasi lingkungan hidup"
+    }
+  },
+  en: {
+    psikologi: {
+      label: "Psychology",
+      durations: {
+        15: {
+          hook: "[0–3d] Why do we put off important tasks even when time is moving on?",
+          body: "[3–12d] Often it is not laziness—a task feels heavy or unclear. Starting with one five-minute step helps build momentum.",
+          cta: "[12–15d] Felt this way lately? Comment below and follow for more."
+        },
+        30: {
+          hook: "[0–4d] Why do we often put off important tasks even when time is moving forward?",
+          body: "[4–25d] Delay is not always laziness. When a task feels overwhelming or unclear, the mind seeks quick comfort. Breaking it down and starting for five minutes makes moving forward easier.",
+          cta: "[25–30d] Ever felt stuck like this? Share in the comments and follow."
+        },
+        45: {
+          hook: "[0–5d] Why do we often put off important tasks even when we know time is moving forward?",
+          body: "[5–38d] Procrastination is often called laziness, yet the cause is rarely that simple. Sometimes we delay because a task feels overwhelming, we fear mistakes, or we are unsure where to start. When pressure rises, we lean toward quick comfort. Starting with one small five-minute step helps turn hesitation into action.",
+          cta: "[38–45d] Have you ever felt stuck like this? Share your experience in the comments and follow for more everyday psychology insights."
+        },
+        60: {
+          hook: "[0–5d] Why do we often put off important tasks even when we know time is moving forward?",
+          body: "[5–52d] Procrastination is often labeled as pure laziness. In reality, the reason is rarely that simple.\nSometimes we delay because a task feels overwhelming, we are afraid of making mistakes, or we are not sure where to start.\nWhen something feels difficult, the mind looks for easier activities that offer quick comfort.\nWe end up doing small things while important work waits.\nDo not force yourself to finish everything at once—start with one small step, even for five minutes, because starting is often the hardest part.",
+          cta: "[52–60d] Have you ever felt stuck like this? Share your experience in the comments and follow for more everyday psychology insights."
+        }
+      },
+      seoTitle: "Why Do We Procrastinate? A Simple Psychology Breakdown",
+      seoDesc: "Why do we put off tasks even when we have time? Learn how task difficulty, fear of mistakes, and quick comfort drive delay—and how a small five-minute start helps you move forward.",
+      hashtag: "#Psychology #Procrastination #SelfImprovement #ProductivityTips #Mindset #Focus",
+      tags: "why do we procrastinate, psychology of procrastination, stop delaying tasks, five minute rule, productivity mindset, self improvement, focus habits"
+    },
+    storytelling: {
+      label: "Storytelling",
+      durations: {
+        15: {
+          hook: "[0–3d] Starting with little money and a quiet goal—now his journey inspires.",
+          body: "[3–12d] Slow early days did not stop him from improving taste and service daily. Steady care slowly earned returning customers.",
+          cta: "[12–15d] Starting from scratch: capital, courage, or consistency?"
+        },
+        30: {
+          hook: "[0–4d] Years ago he started with little money and a quiet goal. Now his story inspires.",
+          body: "[4–25d] Each morning he opened a small stall with basic tools. Even when early sales barely covered costs, he refined his recipe and customer care. Over time, regular customers returned through patience and consistency.",
+          cta: "[25–30d] What matters most when building from scratch? Comment below."
+        },
+        45: {
+          hook: "[0–5d] Years ago, he started with very little money and a quiet goal. Now his journey is a story worth sharing.",
+          body: "[5–38d] Every morning before the street woke up, he set up a small stall with basic tools. At first few people stopped by and sales barely covered costs. Instead of quitting, he improved taste, listened to buyers, and stayed consistent until trust gradually grew.",
+          cta: "[38–45d] In building something from scratch, what matters most to you: capital, courage, or consistency? Comment below."
+        },
+        60: {
+          hook: "[0–5d] Years ago, he started with very little money and a quiet goal. Now his journey is a story worth sharing.",
+          body: "[5–52d] Every morning before the street woke up, he set up a small stall with basic tools.\nAt first, almost nobody stopped by, and daily sales barely covered basic costs.\nInstead of walking away, he adjusted recipes, listened to customers, and improved service day by day.\nSlowly, familiar faces began coming back, and trust grew over time through patience, consistency, and learning.",
+          cta: "[52–60d] In building something from scratch, what matters most to you: capital, courage, or consistency? Comment below."
+        }
+      },
+      seoTitle: "Starting From Scratch: A Story of Patience and Consistency",
+      seoDesc: "A short story about starting a small business with limited resources, facing slow early days, and building trust through patience and consistent effort.",
+      hashtag: "#Storytelling #FromScratch #SmallBusinessStory #Consistency #Inspiration #LifeLessons",
+      tags: "starting from scratch, small business story, consistency story, overcoming slow start, inspiring story, short story"
+    },
+    tutorial: {
+      label: "Tutorial",
+      durations: {
+        15: {
+          hook: "[0–3d] White mineral spots on your faucet? Try this quick cleanup.",
+          body: "[3–12d] Press a soft cloth dampened with a finish-safe descaler onto the buildup, wipe gently without sharp tools, then rinse and dry with microfiber.",
+          cta: "[12–15d] Save this guide and follow for more home tips."
+        },
+        30: {
+          hook: "[0–4d] Faucet covered in white mineral buildup? Try this simple cleanup routine.",
+          body: "[4–25d] Gather a soft cloth, warm water, and a descaler suited to your faucet finish. Dampen the cloth, let it sit briefly on the buildup, wipe gently without harsh scrubbers, rinse clean, and dry with microfiber.",
+          cta: "[25–30d] Save this routine for home cleaning and follow for more."
+        },
+        45: {
+          hook: "[0–5d] Water faucet covered in white mineral buildup? Try this simple cleanup routine.",
+          body: "[5–38d] White spots come from mineral deposits left by water. Start with a soft cloth, warm water, and a gentle descaler safe for your faucet finish. Dampen the cloth, press it on the buildup as directed, wipe gently without harsh scrubbers, then rinse and dry with microfiber while checking finish care notes.",
+          cta: "[38–45d] Save this guide for your next home cleanup and follow for more practical step-by-step tips."
+        },
+        60: {
+          hook: "[0–5d] Water faucet covered in white mineral buildup? Try this simple cleanup routine.",
+          body: "[5–52d] White spots on a faucet usually come from mineral deposits left behind by water. Left alone, they make fixtures look dull.\nStart with a soft cloth, warm water, and a gentle descaler safe for your faucet finish.\nDampen the cloth with the cleaner as directed, press it on the buildup for the recommended time, and wipe gently without harsh scrubbers.\nRinse well and dry with a microfiber cloth, always checking care instructions for specialty finishes.",
+          cta: "[52–60d] Save this guide for your next home cleanup and follow for more practical step-by-step tips."
+        }
+      },
+      seoTitle: "How to Clean Mineral Buildup Off a Faucet in Simple Steps",
+      seoDesc: "Learn how to remove mineral scale from a water faucet using a soft cloth, proper cleaner, and safe drying steps without scratching the finish.",
+      hashtag: "#HomeTutorial #CleaningTips #FaucetCare #HomeMaintenance #PracticalTips #DIYHome",
+      tags: "clean faucet mineral buildup, remove hard water spots, faucet cleaning steps, home care tips, practical tutorial"
+    },
+    review: {
+      label: "Review",
+      durations: {
+        15: {
+          hook: "[0–3d] Stainless steel bottles look practical—right for your daily routine?",
+          body: "[3–12d] Vacuum builds hold temperature longer, but check lid seal, easy interior washing, weight, and leak resistance before buying.",
+          cta: "[12–15d] Compare specs first and comment what you check most."
+        },
+        30: {
+          hook: "[0–4d] Stainless steel water bottles look practical—right for your daily routine?",
+          body: "[4–25d] Stainless steel bottles last well and come in many sizes. Vacuum models keep drink temperatures longer, though lid seal, ease of cleaning inside, bottle weight, and leak resistance all shape daily comfort.",
+          cta: "[25–30d] Shopping for a daily bottle? Share your thoughts below."
+        },
+        45: {
+          hook: "[0–5d] Stainless steel water bottles look practical—but are they right for your daily routine?",
+          body: "[5–38d] Stainless steel bottles are popular for durability and size variety. Vacuum insulation holds temperatures longer than single-wall bottles, though results vary by build. Check lid quality, how easy it is to wash inside, weight, and leak resistance so it fits your daily habits.",
+          cta: "[38–45d] Shopping for a daily bottle? Compare specs and real reviews first, then share what you look for in the comments."
+        },
+        60: {
+          hook: "[0–5d] Stainless steel water bottles look practical—but are they right for your daily routine?",
+          body: "[5–52d] If you carry a drink every day, stainless steel bottles are a common option thanks to their durability and variety of sizes.\nVacuum-insulated models hold drink temperatures longer than single-wall bottles, though performance varies by build.\nCheck lid sealing, how easy it is to wash inside, bottle weight, and leak resistance before deciding.\nPick the size and design that fit how you actually move through the day rather than buying on looks alone.",
+          cta: "[52–60d] Shopping for a daily bottle? Compare specs and real reviews first, then share what you look for in the comments."
+        }
+      },
+      seoTitle: "Stainless Steel Water Bottle Review: What to Check Before Buying",
+      seoDesc: "A practical look at stainless steel water bottles—temperature retention, lid quality, cleaning access, weight, and leak resistance for daily use.",
+      hashtag: "#ProductReview #WaterBottle #StainlessSteel #BuyingGuide #EverydayCarry #Review",
+      tags: "stainless steel water bottle review, insulated bottle buying guide, daily water bottle, product review, bottle comparison"
+    },
+    animasi: {
+      label: "Animasi",
+      durations: {
+        15: {
+          hook: "[0–3d] One plastic bottle tossed aside can start a much bigger problem.",
+          body: "[3–12d] Carried into waterways and the ocean, plastic fragments can harm marine life. Cut single-use plastic and dispose of waste properly.",
+          cta: "[12–15d] Start with one small habit and share this visual."
+        },
+        30: {
+          hook: "[0–4d] One plastic bottle tossed aside can become the start of a much bigger problem.",
+          body: "[4–25d] Plastic washed into drains, rivers, and oceans breaks into smaller pieces that can harm marine life. Because natural breakdown takes a long time, cutting single-use plastic, reusing items, and proper disposal matter daily.",
+          cta: "[25–30d] Start with one small habit today and share to spread awareness."
+        },
+        45: {
+          hook: "[0–5d] One plastic bottle tossed aside can become the start of a much bigger problem.",
+          body: "[5–38d] A bottle left behind can wash through drains and rivers into the ocean, where plastic fragments can harm marine life and linger for a long time. Cutting single-use plastic, reusing what still works, and disposing of waste properly protect both today and the future.",
+          cta: "[38–45d] Start with one small habit today—cut single-use plastic and share this visual to spread awareness."
+        },
+        60: {
+          hook: "[0–5d] One plastic bottle tossed aside can become the start of a much bigger problem.",
+          body: "[5–52d] Picture a single plastic bottle left behind after use. At first it looks like ordinary waste.\nWhen rain washes it into drains, streams, and eventually the ocean, the impact spreads much wider.\nIn water, plastics break into smaller pieces and can harm marine life through ingestion or entanglement.\nBecause plastic takes a very long time to break down naturally, cutting single-use plastic, reusing items, and disposing of waste properly protect the future we leave behind.",
+          cta: "[52–60d] Start with one small habit today—cut single-use plastic and share this visual to spread awareness."
+        }
+      },
+      seoTitle: "How Plastic Waste Affects Rivers and Ocean Life — Visual Explainer",
+      seoDesc: "Follow the path of plastic waste from everyday disposal into waterways and the ocean, and see why reducing single-use plastic helps protect marine ecosystems.",
+      hashtag: "#VisualExplainer #PlasticWaste #OceanCare #Environment #EcoHabits #Animation",
+      tags: "plastic waste ocean impact, visual explainer environment, reduce single use plastic, marine life plastic, eco animation"
+    }
+  },
+  ms: {
+    psikologi: {
+      label: "Psychology",
+      durations: {
+        15: {
+          hook: "[0–3d] Mengapa kita sering menangguhkan kerja walhal masa terus berjalan?",
+          body: "[3–12d] Selalunya bukan malas, tetapi tugasan terasa berat atau kabur. Mulakan satu langkah lima minit untuk mula bergerak.",
+          cta: "[12–15d] Pernah alami hal ini? Kongsi di komen dan ikuti."
+        },
+        30: {
+          hook: "[0–4d] Mengapa kita sering menangguhkan kerja walaupun sedar masa terus berjalan?",
+          body: "[4–25d] Bertangguh bukan sekadar malas. Apabila tugasan terasa berat atau mengelirukan, otak mencari keselesaan segera. Pecahkan tugasan dan mulakan lima minit dahulu.",
+          cta: "[25–30d] Pernah alami situasi begini? Tulis di komen dan ikuti."
+        },
+        45: {
+          hook: "[0–5d] Mengapa kita sering menangguhkan kerja walaupun sedar masa terus berjalan?",
+          body: "[5–38d] Bertangguh sering disangka malas, tetapi puncanya tidak selalu semudah itu. Kadangkala tugasan terasa terlalu berat, takut tersilap, atau tidak jelas arah mula, lalu kita memilih perkara ringan. Mulakan dengan satu langkah kecil lima minit supaya lebih mudah bergerak.",
+          cta: "[38–45d] Pernah alami situasi begini? Kongsikan pengalaman anda di komen dan ikuti akaun ini untuk perkongsian menarik."
+        },
+        60: {
+          hook: "[0–5d] Mengapa kita sering menangguhkan kerja walaupun sedar masa terus berjalan?",
+          body: "[5–52d] Sikap suka bertangguh sering dianggap sekadar malas. Hakikatnya, puncanya tidak selalu semudah itu.\nKadangkala kita menunda kerana tugasan terasa terlalu berat, takut tersilap, atau tidak pasti dari mana mahu bermula.\nApabila kerja terasa sukar, otak cenderung mencari perkara yang lebih ringan dan memberi keselesaan segera.\nAkhirnya kita melakukan perkara kecil dahulu manakala kerja utama terus tertangguh.\nJangan paksa diri habiskan semuanya sekaligus—mulakan satu langkah kecil walaupun lima minit, kerana memulakan sering menjadi bahagian paling sukar.",
+          cta: "[52–60d] Pernah alami situasi begini? Kongsikan pengalaman anda di ruangan komen dan ikuti akaun ini untuk lebih banyak perkongsian menarik."
+        }
+      },
+      seoTitle: "Mengapa Kita Sering Menangguhkan Kerja? Penjelasan Ringkas Psikologi",
+      seoDesc: "Fahami sebab kita menunda tugasan walaupun ada masa—daripada rasa terbeban dan takut silap hingga ke keselesaan segera, serta cara mula dengan langkah lima minit.",
+      hashtag: "#Psikologi #PembangunanDiri #Produktiviti #TipFokus #Minda #Perkongsian",
+      tags: "menangguhkan kerja, psikologi bertangguh, cara mula kerja, langkah lima minit, produktiviti, pembangunan diri"
+    },
+    storytelling: {
+      label: "Storytelling",
+      durations: {
+        15: {
+          hook: "[0–3d] Bermula dengan modal kecil dan impian ringkas—kini kisahnya memberi inspirasi.",
+          body: "[3–12d] Walaupun awalnya sepi, dia terus memperbaiki rasa dan layanan setiap hari hingga kepercayaan pelanggan terbina.",
+          cta: "[12–15d] Bermula dari bawah: modal, berani atau konsisten?"
+        },
+        30: {
+          hook: "[0–4d] Dahulu dia bermula dengan modal kecil dan impian ringkas. Kini kisahnya menginspirasi.",
+          body: "[4–25d] Setiap pagi dia menyiapkan gerai kecil dengan peralatan ringkas. Walau jualan awal belum mencukupi, dia memperbaiki rasa dan layanan. Perlahan-lahan pelanggan kembali kerana sabar dan konsisten.",
+          cta: "[25–30d] Apa yang paling penting bila membina usaha? Komen di bawah."
+        },
+        45: {
+          hook: "[0–5d] Dahulu dia bermula dengan modal kecil dan impian ringkas. Kini perjalanannya menjadi kisah yang memberi inspirasi.",
+          body: "[5–38d] Setiap pagi sebelum suasana sibuk, dia menyiapkan gerai kecil dengan peralatan serba ringkas. Pada awalnya pelanggan amat sedikit dan hasil jualan belum mencukupi. Namun dia tidak mengalah; dia memperbaiki rasa, layanan dan memahami pelanggan hingga kepercayaan terbina.",
+          cta: "[38–45d] Dalam membina sesuatu dari bawah, apa yang paling utama bagi anda: modal, keberanian atau konsisten? Tulis di komen."
+        },
+        60: {
+          hook: "[0–5d] Dahulu dia bermula dengan modal kecil dan impian ringkas. Kini perjalanannya menjadi kisah yang memberi inspirasi.",
+          body: "[5–52d] Setiap pagi sebelum suasana sibuk, dia menyiapkan gerai kecil dengan peralatan yang serba ringkas.\nPada awalnya, pelanggan amat sedikit dan hasil jualan kadangkala belum mencukupi.\nNamun dia tidak cepat mengalah; setiap hari dia memperbaiki rasa, layanan dan memahami kehendak pelanggan.\nPerlahan-lahan, pelanggan tetap mula kembali, dan kepercayaan terbina melalui sabar, konsisten serta berani belajar.",
+          cta: "[52–60d] Dalam membina sesuatu dari bawah, apa yang paling utama bagi anda: modal, keberanian atau konsisten? Tulis di komen."
+        }
+      },
+      seoTitle: "Kisah Bermula Dari Bawah: Kesabaran dan Konsistensi",
+      seoDesc: "Kisah ringkas tentang memulakan usaha kecil dengan serba sederhana, menghadapi hari-hari awal yang perlahan dan membina kepercayaan melalui ketekunan.",
+      hashtag: "#KisahInspirasi #BermulaDariBawah #PerniagaanKecil #Konsisten #Cerita #Motivasi",
+      tags: "kisah inspirasi, bermula dari bawah, perniagaan kecil, konsisten dalam usaha, cerita bermakna"
+    },
+    tutorial: {
+      label: "Tutorial",
+      durations: {
+        15: {
+          hook: "[0–3d] Kepala paip berkerak putih? Cuba langkah mudah ini.",
+          body: "[3–12d] Lekapkan kain lembut yang dibasahi pencuci sesuai pada kesan kerak, lap perlahan tanpa alat tajam, lalu bilas dan kesat dengan mikrofiber.",
+          cta: "[12–15d] Simpan panduan ini dan ikuti untuk tip rumah."
+        },
+        30: {
+          hook: "[0–4d] Kepala paip mula kusam dan berkerak? Cuba langkah mudah ini.",
+          body: "[4–25d] Sediakan kain lembut, air suam dan pencuci kerak yang sesuai dengan permukaan paip. Basahkan kain, lekapkan seketika pada bahagian berkerak, lap perlahan tanpa alat tajam, lalu bilas dan kesat dengan kain mikrofiber.",
+          cta: "[25–30d] Simpan video ini sebagai rujukan dan ikuti."
+        },
+        45: {
+          hook: "[0–5d] Kepala paip mula kusam dan berkerak? Cuba langkah mudah ini untuk membersihkannya.",
+          body: "[5–38d] Kesan putih pada kepala paip berpunca daripada mendapan mineral air. Sediakan kain lembut, air suam dan pencuci kerak sesuai bahan paip. Lekapkan kain yang dibasahi pencuci, lap perlahan tanpa alat tajam, bilas bersih dan kesat dengan mikrofiber sambil menyemak arahan kemasan khas.",
+          cta: "[38–45d] Simpan video ini sebagai rujukan pembersihan di rumah dan ikuti untuk lebih banyak tip praktikal."
+        },
+        60: {
+          hook: "[0–5d] Kepala paip mula kusam dan berkerak? Cuba langkah mudah ini untuk membersihkannya.",
+          body: "[5–52d] Kesan putih pada kepala paip biasanya berpunca daripada mendapan mineral air yang dibiarkan lama.\nSediakan kain lembut, air suam dan pencuci kerak yang sesuai dengan permukaan paip.\nBasahkan kain dengan pencuci mengikut arahan, lekapkan pada bahagian berkerak seketika, lalu lap perlahan tanpa alat tajam.\nBilas bersih dan kesat dengan kain mikrofiber supaya kelihatan lebih kemas, sambil merujuk panduan penjagaan pengeluar.",
+          cta: "[52–60d] Simpan video ini sebagai rujukan pembersihan di rumah dan ikuti untuk lebih banyak tip praktikal."
+        }
+      },
+      seoTitle: "Cara Membersihkan Kerak Kepala Paip Dengan Mudah dan Kemas",
+      seoDesc: "Panduan langkah demi langkah membersihkan kesan kerak mineral pada kepala paip menggunakan kain lembut, pencuci sesuai dan kain mikrofiber.",
+      hashtag: "#TipRumah #MembersihkanPaip #PanduanPraktikal #KemasRumah #PenjagaanRumah",
+      tags: "membersihkan kerak paip, tip rumah tangga, penjagaan kepala paip, panduan mudah, kebersihan rumah"
+    },
+    review: {
+      label: "Review",
+      durations: {
+        15: {
+          hook: "[0–3d] Botol air keluli tahan karat nampak praktikal—sesuai untuk harian?",
+          body: "[3–12d] Jenis vakum mengekalkan suhu lebih lama, tetapi semak penutup, kemudahan mencuci, berat dan risiko tumpah sebelum membeli.",
+          cta: "[12–15d] Bandingkan spesifikasi dahulu dan komen pilihan anda."
+        },
+        30: {
+          hook: "[0–4d] Botol air keluli tahan karat nampak praktikal—sesuai untuk kegunaan harian?",
+          body: "[4–25d] Botol keluli tahan karat tahan lama dengan pelbagai saiz. Model vakum mengekalkan suhu lebih lama, namun periksa juga ketetapan penutup, kemudahan mencuci bahagian dalam, berat dan risiko tumpah mengikut rutin anda.",
+          cta: "[25–30d] Sedang mencari botol air harian? Kongsi di komen."
+        },
+        45: {
+          hook: "[0–5d] Botol air keluli tahan karat nampak praktikal—tetapi adakah ia sesuai untuk kegunaan harian anda?",
+          body: "[5–38d] Botol keluli tahan karat sering dipilih kerana ketahanan dan pilihan saiznya. Model bertebat vakum mengekalkan suhu lebih lama berbanding botol biasa, bergantung pada binaan. Periksa juga penutup, kemudahan mencuci dalam, berat dan risiko tumpah agar selari dengan rutin harian.",
+          cta: "[38–45d] Sedang mencari botol air harian? Bandingkan spesifikasi dan ulasan dahulu, kemudian kongsikan kriteria pilihan anda di komen."
+        },
+        60: {
+          hook: "[0–5d] Botol air keluli tahan karat nampak praktikal—tetapi adakah ia sesuai untuk kegunaan harian anda?",
+          body: "[5–52d] Untuk kegunaan harian, botol keluli tahan karat sering dipilih kerana ketahanan dan pilihan saiznya.\nModel bertebat vakum mengekalkan suhu minuman lebih lama berbanding botol biasa, bergantung pada kualiti binaan.\nPeriksa juga ketetapan penutup, kemudahan mencuci bahagian dalam, berat botol dan risiko tumpah.\nPilih saiz dan reka bentuk yang selari dengan rutin harian anda, bukan sekadar rupa.",
+          cta: "[52–60d] Sedang mencari botol air harian? Bandingkan spesifikasi dan ulasan dahulu, kemudian kongsikan kriteria pilihan anda di komen."
+        }
+      },
+      seoTitle: "Ulasan Botol Air Keluli Tahan Karat: Perkara Penting Sebelum Membeli",
+      seoDesc: "Semak perkara penting sebelum memilih botol air keluli tahan karat untuk kegunaan harian—suhu, penutup, cucian, berat dan kesesuaian rutin.",
+      hashtag: "#UlasanProduk #BotolAir #KeluliTahanKaratan #TipMembeli #KegunaanHarian",
+      tags: "ulasan botol air, botol keluli tahan karat, tip beli botol air, ulasan produk harian"
+    },
+    animasi: {
+      label: "Animasi",
+      durations: {
+        15: {
+          hook: "[0–3d] Sebotol plastik dibuang merata boleh membawa kesan lebih besar.",
+          body: "[3–12d] Apabila hanyut ke laut, cebisan plastik boleh menjejaskan hidupan marin. Kurangkan plastik sekali guna dan buang sampah dengan betul.",
+          cta: "[12–15d] Mula satu tabiat kecil dan kongsikan video ini."
+        },
+        30: {
+          hook: "[0–4d] Sebotol plastik yang dibuang merata boleh menjadi punca masalah yang lebih besar.",
+          body: "[4–25d] Plastik yang dibawa air ke parit, sungai dan laut terurai menjadi cebisan kecil yang boleh menjejaskan hidupan marin. Kerana penguraiannya lama, kurangkan plastik sekali guna, guna semula dan buang sampah pada tempatnya.",
+          cta: "[25–30d] Mulakan satu tabiat kecil dan kongsikan agar ramai peka."
+        },
+        45: {
+          hook: "[0–5d] Sebotol plastik yang dibuang merata boleh menjadi punca masalah yang lebih besar.",
+          body: "[5–38d] Botol plastik yang dibuang begitu sahaja boleh mengalir ke parit, sungai dan laut, lalu memberi kesan kepada hidupan marin kerana lambat terurai. Mengurangkan plastik sekali guna, mengguna semula barang layak dan membuang sampah pada tempatnya membantu menjaga masa depan.",
+          cta: "[38–45d] Mulakan dengan satu tabiat kecil: kurangkan plastik sekali guna dan kongsikan video ini agar lebih ramai peka."
+        },
+        60: {
+          hook: "[0–5d] Sebotol plastik yang dibuang merata boleh menjadi punca masalah yang lebih besar.",
+          body: "[5–52d] Bayangkan sebotol plastik dibuang begitu sahaja selepas digunakan; pada awalnya ia kelihatan seperti sampah biasa.\nApabila hujan membawanya ke parit, sungai dan seterusnya ke laut, kesannya menjadi lebih luas.\nDi lautan, plastik terurai menjadi cebisan kecil dan boleh menjejaskan hidupan marin.\nOleh sebab plastik mengambil masa yang lama untuk terurai, mengurangkan plastik sekali guna dan membuang sampah pada tempatnya menjaga masa depan bersama.",
+          cta: "[52–60d] Mulakan dengan satu tabiat kecil: kurangkan plastik sekali guna dan kongsikan video ini agar lebih ramai peka."
+        }
+      },
+      seoTitle: "Kesan Sampah Plastik Terhadap Sungai dan Hidupan Laut",
+      seoDesc: "Gambaran ringkas perjalanan sampah plastik dari persekitaran ke laut serta kepentingan mengurangkan penggunaan plastik sekali guna.",
+      hashtag: "#AnimasiPendidikan #SampahPlastik #AlamSekitar #Kelestarian #Kesedaran",
+      tags: "kesan sampah plastik, pencemaran laut, alam sekitar, animasi pendidikan, kurangkan plastik"
+    }
+  },
+  zh: {
+    psikologi: {
+      label: "Psychology",
+      durations: {
+        15: {
+          hook: "[0–3d] 明知时间在走，为什么我们还是经常把事情拖到后面？",
+          body: "[3–12d] 很多时候不是懒惰，而是任务显得太重或不够清晰。先做五分钟的小动作，更容易迈出第一步。",
+          cta: "[12–15d] 你也有过这样的时刻吗？评论区聊聊并关注。"
+        },
+        30: {
+          hook: "[0–4d] 明知时间在走，为什么我们还是经常把事情拖到后面？",
+          body: "[4–25d] 拖延不等于懒惰。当任务让人觉得沉重或不知从何下手时，大脑更容易转向轻松的即时放松。把事情拆小并先花五分钟开始，压力会轻很多。",
+          cta: "[25–30d] 你有过这样的体验吗？欢迎留言并关注。"
+        },
+        45: {
+          hook: "[0–5d] 明知时间在走，为什么我们还是经常把事情拖到后面？",
+          body: "[5–38d] 拖延常被归结为懒惰，但原因往往不止一种。有时任务太重、怕做不好或想不到起点，让人转向轻松的即时舒适感。先挑一个小动作做五分钟，往往能打破停滞。",
+          cta: "[38–45d] 你也有过这样的时刻吗？欢迎在评论区聊聊你的做法，也别忘了关注获取更多日常心理学内容。"
+        },
+        60: {
+          hook: "[0–5d] 明知时间在走，为什么我们还是经常把事情拖到后面？",
+          body: "[5–52d] 拖延常被简单归结为懒惰，但背后的原因往往不止这一种。\n有时是因为任务看起来太重、担心做不好，或者一时想不到从哪里开始。\n当事情让人感到压力时，大脑更容易转向轻松、能马上带来舒适感的活动。\n结果小事刷了不少，真正重要的事却一再往后推。\n不必逼自己一次做完，先挑一个小动作，哪怕只做五分钟，因为最难的往往是真正开始。",
+          cta: "[52–60d] 你也有过这样的时刻吗？欢迎在评论区聊聊你的做法，也别忘了关注获取更多日常心理学内容。"
+        }
+      },
+      seoTitle: "为什么我们总是拖延？用五分钟小起步打破拖延",
+      seoDesc: "解析明知有时间却依然拖延的常见原因——任务压力、怕出错与即时放松，并分享用五分钟小步骤开始的实用做法。",
+      hashtag: "#心理学 #拖延 #自我成长 #时间管理 #专注力 #习惯养成",
+      tags: "为什么会拖延, 心理学分析, 克服拖延, 五分钟起步, 时间管理, 自我成长"
+    },
+    storytelling: {
+      label: "Storytelling",
+      durations: {
+        15: {
+          hook: "[0–3d] 起初只有微薄本钱和简单念头，后来这段经历成了让人记住的故事。",
+          body: "[3–12d] 初期冷清也没有让他停下，每天打磨口味与服务，慢慢积攒起回头客的信任。",
+          cta: "[12–15d] 从零起步，本钱、勇气还是坚持更关键？"
+        },
+        30: {
+          hook: "[0–4d] 起初只有微薄本钱和一个简单念头，后来这段经历成了让人记住的故事。",
+          body: "[4–25d] 每天天刚亮他就在简陋摊位前准备营生。刚开始几乎没有熟客，但他每天调整口味、改进服务，听懂客人需求，靠耐心与坚持慢慢赢得口碑。",
+          cta: "[25–30d] 从零起步时，你觉得什么最关键？欢迎留言。"
+        },
+        45: {
+          hook: "[0–5d] 起初只有微薄本钱和一个简单念头，后来这段经历成了让人记住的故事。",
+          body: "[5–38d] 每天天刚亮，他就在简陋摊位前忙着准备。起初几乎没有熟客，收入甚至难抵成本。他没有轻易停下，而是持续调整口味、提升服务并倾听需求，靠耐心与坚持让回头客逐渐增多。",
+          cta: "[38–45d] 从零起步时，你觉得本钱、勇气还是坚持更关键？欢迎在评论区写下你的看法。"
+        },
+        60: {
+          hook: "[0–5d] 起初只有微薄本钱和一个简单念头，后来这段经历成了让人记住的故事。",
+          body: "[5–52d] 每天天刚亮，别人还在路上，他就已经在简陋的摊位前准备一天的营生。\n刚开始几乎没有熟客，有时一天的收入连成本都很难覆盖。\n他没有轻易停下，而是每天调整口味、改进服务，慢慢听懂客人的需求。\n渐渐地，回头客多了起来，从零星几位客人到稳定的口碑，靠的是耐心、坚持与不断学习。",
+          cta: "[52–60d] 从零起步时，你觉得本钱、勇气还是坚持更关键？欢迎在评论区写下你的看法。"
+        }
+      },
+      seoTitle: "从零起步的故事：耐心与坚持带来的转折",
+      seoDesc: "一段关于从简陋起步、经历冷清初期，到靠耐心打磨与持续改进逐步赢得信任的真实感故事。",
+      hashtag: "#故事分享 #从零开始 #坚持 #成长故事 #生活感悟 #正能量",
+      tags: "从零开始的故事, 坚持的力量, 创业故事, 暖心故事, 生活感悟"
+    },
+    tutorial: {
+      label: "Tutorial",
+      durations: {
+        15: {
+          hook: "[0–3d] 水龙头表面发白、有水垢怎么办？试试这个简单清理步骤。",
+          body: "[3–12d] 用蘸有合适除垢剂的软布敷在印记处，避开硬物轻轻擦拭，再用清水冲净并用超细纤维布擦干。",
+          cta: "[12–15d] 收藏这条步骤，关注获取更多居家技巧。"
+        },
+        30: {
+          hook: "[0–4d] 水龙头表面发白、有水垢怎么办？试试这个简单的清理步骤。",
+          body: "[4–25d] 准备好软布、温水和适合龙头材质的除垢剂。按说明把除垢剂蘸在软布上敷于水垢处停留片刻，轻轻擦拭避免刮伤，最后冲净并用超细纤维布擦干。",
+          cta: "[25–30d] 收藏下来备用，关注获取更多生活妙招。"
+        },
+        45: {
+          hook: "[0–5d] 水龙头表面发白、有水垢怎么办？试试这个简单的清理步骤。",
+          body: "[5–38d] 水龙头白印多为矿物质水垢。先备好软布、温水和对应材质的除垢清洁剂，敷在水垢处停留片刻后轻柔擦拭，避免硬物刮伤。最后冲净并用超细纤维布擦干，特殊涂层表面请先看材质说明。",
+          cta: "[38–45d] 把这条清理步骤收藏下来备用，关注获取更多居家实用小技巧。"
+        },
+        60: {
+          hook: "[0–5d] 水龙头表面发白、有水垢怎么办？试试这个简单的清理步骤。",
+          body: "[5–52d] 水龙头上的白色印记多半是水中矿物质留下的水垢，时间久了会显得暗淡。\n先准备好软布、温水和适合龙头材质的除垢清洁剂。\n按说明把清洁剂蘸在软布上，敷在水垢位置停留片刻，再用软布轻轻擦拭，避免用硬物刮伤。\n最后用清水冲净并用超细纤维布擦干即可，使用前留意材质说明，尤其是有特殊涂层的表面。",
+          cta: "[52–60d] 把这条清理步骤收藏下来备用，关注获取更多居家实用小技巧。"
+        }
+      },
+      seoTitle: "水龙头水垢怎么清理？简单几步恢复清爽",
+      seoDesc: "分享清理水龙头矿物质水垢的实用步骤：准备软布与合适清洁剂、温和擦拭、冲洗擦干及材质注意事项。",
+      hashtag: "#居家技巧 #清洁教程 #水垢清理 #生活妙招 #实用指南",
+      tags: "清理水龙头水垢, 居家清洁技巧, 去除水垢, 生活妙招, 实用教程"
+    },
+    review: {
+      label: "Review",
+      durations: {
+        15: {
+          hook: "[0–3d] 不锈钢水杯看起来很实用，真的适合你的日常习惯吗？",
+          body: "[3–12d] 真空款保温更持久，但挑选时还要留意杯盖密封、内胆好不好洗、重量以及是否容易漏水。",
+          cta: "[12–15d] 对比后再选，评论区说说你最看重哪点。"
+        },
+        30: {
+          hook: "[0–4d] 不锈钢水杯看起来很实用，但真的适合你的日常使用习惯吗？",
+          body: "[4–25d] 不锈钢水杯耐用且款式多样。真空保温款比单层杯更能维持温度，不过杯盖密封性、内胆清洗便利度、重量和防漏表现都会影响日常体验，建议结合通勤习惯挑选。",
+          cta: "[25–30d] 正在挑日常水杯吗？欢迎留言分享。"
+        },
+        45: {
+          hook: "[0–5d] 不锈钢水杯看起来很实用，但真的适合你的日常使用习惯吗？",
+          body: "[5–38d] 不锈钢水杯因耐用、选择多而常用于日常带水。真空保温款维持温度更有优势，但不同做工表现有别。挑选时重点看杯盖密封、内胆是否好洗、重量与防漏，按实际场景选比只看颜值更实用。",
+          cta: "[38–45d] 正在挑日常水杯吗？先对比参数和评价，再在评论区分享你最看重哪一点。"
+        },
+        60: {
+          hook: "[0–5d] 不锈钢水杯看起来很实用，但真的适合你的日常使用习惯吗？",
+          body: "[5–52d] 日常带水喝，不锈钢水杯因为耐用、款式多而成为常见选择。\n真空保温款比普通单层杯更能维持饮品温度，不过不同做工表现会有差异。\n挑选时建议重点看杯盖密封性、内胆是否好清洗、整体重量以及是否容易漏水。\n结合自己的通勤和喝水习惯来挑，比只看颜值更实用。",
+          cta: "[52–60d] 正在挑日常水杯吗？先对比参数和评价，再在评论区分享你最看重哪一点。"
+        }
+      },
+      seoTitle: "不锈钢水杯挑选参考：日常实用性看这几点",
+      seoDesc: "围绕日常使用场景梳理不锈钢水杯的关注点：保温表现、密封与防漏、清洗便利度、重量与容量选择。",
+      hashtag: "#好物分享 #水杯挑选 #不锈钢水杯 #购物参考 #日常好物",
+      tags: "不锈钢水杯挑选, 日常水杯推荐参考, 保温杯选购, 实用好物分享"
+    },
+    animasi: {
+      label: "Animasi",
+      durations: {
+        15: {
+          hook: "[0–3d] 随手丢弃的一个塑料瓶，可能会引发比想象中更大的连锁反应。",
+          body: "[3–12d] 流入水系与海洋后，塑料碎片可能影响海洋生物。减少一次性塑料，把垃圾放进对应桶里。",
+          cta: "[12–15d] 从一个小习惯开始，欢迎分享这条画面。"
+        },
+        30: {
+          hook: "[0–4d] 随手丢弃的一个塑料瓶，可能会引发比想象中更大的连锁反应。",
+          body: "[4–25d] 塑料瓶随雨水进入排水沟、河流乃至海洋后，碎裂的小颗粒可能影响海洋生物。由于自然降解耗时很长，减少一次性塑料、重复利用并规范丢弃尤为重要。",
+          cta: "[25–30d] 从减少一个一次性塑料习惯开始，分享给更多人。"
+        },
+        45: {
+          hook: "[0–5d] 随手丢弃的一个塑料瓶，可能会引发比想象中更大的连锁反应。",
+          body: "[5–38d] 随手丢下的塑料瓶经雨水冲入沟渠、河流与海洋后，影响会不断扩大，且降解周期很长，可能威胁海洋生物。减少一次性塑料、重复利用并分类投放，是保护当下与未来的日常行动。",
+          cta: "[38–45d] 从减少一个一次性塑料习惯开始，把这条画面分享给更多人一起关注。"
+        },
+        60: {
+          hook: "[0–5d] 随手丢弃的一个塑料瓶，可能会引发比想象中更大的连锁反应。",
+          body: "[5–52d] 想象用完后被随手丢掉的一个塑料瓶，起初看起来只是普通的垃圾。\n当雨水把它冲进排水沟、汇入河流再流入海洋，影响范围就会不断扩大。\n在海洋中，塑料会逐渐碎裂成更小的颗粒，可能被海洋生物误食或缠绕。\n由于塑料自然降解需要很长时间，减少一次性塑料、重复利用并分类投放显得格外重要。",
+          cta: "[52–60d] 从减少一个一次性塑料习惯开始，把这条画面分享给更多人一起关注。"
+        }
+      },
+      seoTitle: "塑料垃圾如何走向海洋？简短画面看懂影响",
+      seoDesc: "通过清晰脉络说明塑料垃圾从丢弃到进入水体与海洋的过程，以及减少一次性塑料的日常行动。",
+      hashtag: "#可视化科普 #环保 #减少塑料 #海洋保护 #绿色生活",
+      tags: "塑料垃圾危害, 减少一次性塑料, 环保科普, 海洋生态保护, 可视化讲解"
+    }
+  },
+  ja: {
+    psikologi: {
+      label: "Psychology",
+      durations: {
+        15: {
+          hook: "[0–3d] 時間が進んでいるのに、なぜ仕事を後回しにしてしまうのでしょうか？",
+          body: "[3–12d] 怠けだけでなく、作業が大きく見えたり迷ったりすることも原因です。まずは五分だけ手を動かしてみましょう。",
+          cta: "[12–15d] 同じ経験はありますか？コメントやフォローもお気軽に。"
+        },
+        30: {
+          hook: "[0–4d] 時間が過ぎているとわかっているのに、なぜ仕事を後回しにしてしまうのでしょうか？",
+          body: "[4–25d] 後回しは怠けだけとは限りません。負担が大きいとすぐ楽になれる行動を選びがちです。小さく分けて五分だけ始めると、動き出しやすくなります。",
+          cta: "[25–30d] 共感したらコメントで教えてください。フォローもお待ちしています。"
+        },
+        45: {
+          hook: "[0–5d] 時間が過ぎているとわかっているのに、なぜ仕事を後回しにしてしまうのでしょうか？",
+          body: "[5–38d] 先延ばしは怠けに見られがちですが、理由はそれだけではありません。作業が重く感じられたり失敗が怖かったりすると、気分の逃げ道を探しやすくなります。まずは五分だけ始める小さな一歩が、流れを変えるきっかけになります。",
+          cta: "[38–45d] 同じ経験はありますか？ぜひコメントで教えてください。フォローして日常の心理学ヒントもご覧ください。"
+        },
+        60: {
+          hook: "[0–5d] 時間が過ぎているとわかっているのに、なぜ仕事を後回しにしてしまうのでしょうか？",
+          body: "[5–52d] 先延ばしは怠けているだけと思われがちですが、理由はそれだけとは限りません。\n作業が大きく感じられたり、失敗が怖かったり、どこから手をつけるか迷ったりすると後回しになりやすくなります。\n負担が大きいほど、私たちはすぐ楽になれる行動を選びがちです。\n気づけばSNSや小さな用事に時間を使い、大事な作業が残ってしまいます。\n全部を一度に終わらせようとせず、まずは五分だけでも手を動かしてみることが大切です。",
+          cta: "[52–60d] 同じ経験はありますか？ぜひコメントで教えてください。フォローして日常の心理学ヒントもご覧ください。"
+        }
+      },
+      seoTitle: "なぜ仕事を後回しにするのか？5分から始める心理の整え方",
+      seoDesc: "時間があっても後回しにしてしまう背景にある負担感や気分の逃げ道と、5分から小さく始める考え方をわかりやすくまとめました。",
+      hashtag: "#心理学 #先延ばし対策 #習慣化 #仕事術 #自己成長 #集中力",
+      tags: "仕事 後回し 理由, 先延ばし 心理学, 5分 始める, 習慣化, 仕事術, 自己成長"
+    },
+    storytelling: {
+      label: "Storytelling",
+      durations: {
+        15: {
+          hook: "[0–3d] わずかな資金と小さな目標から始まり、やがて誰かの励みになる物語へ。",
+          body: "[3–12d] 最初は客足が少なくても、毎日味や接客を見直し続けたことで少しずつ信頼が広がっていきました。",
+          cta: "[12–15d] ゼロから始めるとき、資金・勇気・継続のどれを大切にしますか？"
+        },
+        30: {
+          hook: "[0–4d] 最初はわずかな資金と小さな目標だけでした。やがて誰かの励みになる物語へ変わります。",
+          body: "[4–25d] 毎朝限られた道具で小さな仕込みを続けました。売上が伸びない日があってもあきらめず、味や接客を改善し続けたことで、少しずつ常連客が増えていきました。",
+          cta: "[25–30d] 皆さんの印象に残ったポイントは？コメントで教えてください。"
+        },
+        45: {
+          hook: "[0–5d] 最初はわずかな資金と小さな目標だけでした。やがてその歩みが誰かの励みになる物語へ変わります。",
+          body: "[5–38d] 毎朝街が動き出す前から小さな店の仕込みを続けていました。最初は客足が少なく厳しい日もありましたが、味や接客を見直し、目の前の人の声に耳を傾け続けたことで少しずつ信頼が積み上がりました。",
+          cta: "[38–45d] ゼロから何かを始めるとき、資金・勇気・継続のどれが一番大切だと思いますか？コメントで教えてください。"
+        },
+        60: {
+          hook: "[0–5d] 最初はわずかな資金と小さな目標だけでした。やがてその歩みが誰かの励みになる物語へ変わります。",
+          body: "[5–52d] 毎朝、街が動き出す前から、限られた道具で小さな屋台や店の仕込みを続けていました。\n最初は客足も少なく、売上が思うように伸びない日も珍しくありませんでした。\nそれでもあきらめず、味や接客を見直し、目の前の人の声に耳を傾け続けました。\n少しずつ、また来たいと言ってくれる人が増え、小さな信頼の積み重ねが大きな意味を持つようになりました。",
+          cta: "[52–60d] ゼロから何かを始めるとき、資金・勇気・継続のどれが一番大切だと思いますか？コメントで教えてください。"
+        }
+      },
+      seoTitle: "小さな一歩から始めた物語：積み重ねが変える景色",
+      seoDesc: "限られた環境からスタートし、試行錯誤と丁寧な積み重ねによって少しずつ信頼を広げていくストーリーです。",
+      hashtag: "#ストーリー #挑戦の記録 #継続は力なり #心に残る話 #前向きに",
+      tags: "挑戦 ストーリー, 継続 物語, 小さな一歩, 心が動く話, 成長記録"
+    },
+    tutorial: {
+      label: "Tutorial",
+      durations: {
+        15: {
+          hook: "[0–3d] 蛇口の白い水アカが気になりませんか？無理なく整える手順です。",
+          body: "[3–12d] クリーナーを染み込ませた柔らかい布でしばらく覆い、傷つけないようやさしく拭き取ってからすすぎ、マイクロファイバーで仕上げます。",
+          cta: "[12–15d] お掃除メモとして保存し、フォローもぜひどうぞ。"
+        },
+        30: {
+          hook: "[0–4d] 蛇口の白い水アカが気になっていませんか？無理なく整える手順を紹介します。",
+          body: "[4–25d] 柔らかい布、ぬるま湯、素材に合った水アカ用クリーナーを用意します。布に染み込ませてしばらくあて、傷つけないようやさしく拭き取り、水ですすいでマイクロファイバーで拭き取ります。",
+          cta: "[25–30d] 見返せるよう保存して、暮らしの工夫もご覧ください。"
+        },
+        45: {
+          hook: "[0–5d] 蛇口の白い水アカが気になっていませんか？無理なく整える手順を紹介します。",
+          body: "[5–38d] 蛇口の白い跡は水に含まれるミネラル成分が乾いた水アカです。柔らかい布、ぬるま湯、素材に合ったクリーナーを使い、しばらくあててから傷つけないようやさしく拭き取ります。すすいだ後はマイクロファイバーで拭き取り、特殊加工は取扱表示を確認しましょう。",
+          cta: "[38–45d] お掃除のメモとしてこの動画を保存し、フォローして暮らしの工夫もチェックしてみてください。"
+        },
+        60: {
+          hook: "[0–5d] 蛇口の白い水アカが気になっていませんか？無理なく整える手順を紹介します。",
+          body: "[5–52d] 蛇口につく白い跡は、水道に含まれるミネラル成分が乾いて残る水アカが主な原因です。\n柔らかい布、ぬるま湯、蛇口の素材に合った水アカ用クリーナーを用意します。\nクリーナーを染み込ませた布を水アカ部分にしばらくあて、傷つけないようやさしく拭き取ります。\n最後に水でしっかりすすぎ、マイクロファイバークロスで水分を拭き取ればすっきり整い、加工面は取扱表示も確認すると安心です。",
+          cta: "[52–60d] お掃除のメモとしてこの動画を保存し、フォローして暮らしの工夫もチェックしてみてください。"
+        }
+      },
+      seoTitle: "蛇口の水アカ掃除の手順｜やさしく落としてすっきり仕上げるコツ",
+      seoDesc: "蛇口にたまる白い水アカを傷をつけずに落とす基本の手順と、仕上げの拭き取り・注意点を確認できます。",
+      hashtag: "#掃除のコツ #暮らしの工夫 #水アカ掃除 #家事ラク #手順ガイド",
+      tags: "蛇口 水アカ 掃除, 水アカ 落とし方, 暮らしの工夫, 家事 テクニック"
+    },
+    review: {
+      label: "Review",
+      durations: {
+        15: {
+          hook: "[0–3d] ステンレスボトルは使いやすそうだけれど、毎日の生活に本当に合うでしょうか？",
+          body: "[3–12d] 真空断熱は温度を保ちやすい一方、フタの閉まり具合、洗いやすさ、重さ、漏れにくさも確認しておきたいポイントです。",
+          cta: "[12–15d] 仕様を見比べて選びましょう。重視する点はコメントへ。"
+        },
+        30: {
+          hook: "[0–4d] ステンレスボトルは使いやすそうだけれど、毎日の生活に本当に合うでしょうか？",
+          body: "[4–25d] 丈夫さやサイズの豊富さから毎日の持ち歩きに選ばれます。真空断熱タイプは温度を保ちやすいですが、フタの閉まり具合、洗いやすさ、重さ、漏れにくさを自分の行動に合うか見極めることが大切です。",
+          cta: "[25–30d] 普段使いのボトルを探していますか？コメントへどうぞ。"
+        },
+        45: {
+          hook: "[0–5d] ステンレスボトルは使いやすそうだけれど、毎日の生活に本当に合うでしょうか？",
+          body: "[5–38d] 毎日の持ち歩きには丈夫さやサイズ展開が魅力のステンレスボトルがよく使われます。真空断熱は温度を保ちやすいものの持続力は製品ごとに差があります。フタの閉まり具合、洗いやすさ、重さ、漏れにくさを確認して生活リズムに合うものを選びましょう。",
+          cta: "[38–45d] 普段使いのボトルを探していますか？仕様や口コミを見比べたうえで、重視するポイントをコメントで教えてください。"
+        },
+        60: {
+          hook: "[0–5d] ステンレスボトルは使いやすそうだけれど、毎日の生活に本当に合うでしょうか？",
+          body: "[5–52d] 毎日の持ち歩きには、丈夫さやサイズの豊富さからステンレスボトルがよく選ばれます。\n真空断熱タイプは飲み物の温度を保ちやすいですが、保冷・保温の持続力は製品ごとに差があります。\nフタの閉まり具合、洗いやすさ、重さ、持ち運び時の漏れにくさも大切なチェックポイントです。\n見た目だけでなく、自分の行動パターンに合うかを見極めるのがおすすめです。",
+          cta: "[52–60d] 普段使いのボトルを探していますか？仕様や口コミを見比べたうえで、重視するポイントをコメントで教えてください。"
+        }
+      },
+      seoTitle: "ステンレスボトル選びのポイント｜毎日使う前に確認したい視点",
+      seoDesc: "毎日の持ち歩きに合うステンレスボトルを選ぶための確認ポイントを、温度保持・洗いやすさ・重さ・フタの使い勝手から整理しました。",
+      hashtag: "#レビュー #ステンレスボトル #持ち物 #選び方のコツ #日用品",
+      tags: "ステンレスボトル 選び方, 水筒 レビュー, 毎日の持ち物, 比較ポイント"
+    },
+    animasi: {
+      label: "Animasi",
+      durations: {
+        15: {
+          hook: "[0–3d] 何気なく手放されたプラスチックボトルひとつが、大きな課題につながることがあります。",
+          body: "[3–12d] 水辺から海へ流れると、細かくなったかけらが生き物の暮らしに影響することがあります。使い捨てを減らし正しく手放しましょう。",
+          cta: "[12–15d] 小さな工夫から始め、ぜひシェアしてください。"
+        },
+        30: {
+          hook: "[0–4d] 何気なく手放されたプラスチックボトルひとつが、やがて大きな課題につながることがあります。",
+          body: "[4–25d] 水路や川から海へ届いたプラスチックは細かく砕け、生き物の暮らしに影響を与えることがあります。自然に分解されるまで長い時間がかかるため、使い捨てを減らし繰り返し使う工夫が大切です。",
+          cta: "[25–30d] 使い捨てを減らす小さな工夫から、ぜひシェアしてください。"
+        },
+        45: {
+          hook: "[0–5d] 何気なく手放されたプラスチックボトルひとつが、やがて大きな課題につながることがあります。",
+          body: "[5–38d] 使い終わったプラスチックボトルが川や海へ流れると影響が広がり、分解に時間がかかるため海辺や生き物への課題につながります。使い捨てを減らし、繰り返し使い、正しく手放すことがこれからの環境につながります。",
+          cta: "[38–45d] まずは使い捨てを減らす小さな工夫から。この気づきを広げたい方はぜひシェアしてください。"
+        },
+        60: {
+          hook: "[0–5d] 何気なく手放されたプラスチックボトルひとつが、やがて大きな課題につながることがあります。",
+          body: "[5–52d] 使い終わったプラスチックボトルが、そのまま置かれてしまう場面を思い浮かべてみてください。\n雨や風に乗って水路や川へ流れ、やがて海へたどり着くと、影響はさらに広がります。\n海では細かく砕けたかけらが、生き物の暮らしに影響を与えることもあります。\n自然に分解されるまでに長い時間がかかるからこそ、使い捨てを減らし、繰り返し使う工夫が大切です。",
+          cta: "[52–60d] まずは使い捨てを減らす小さな工夫から。この気づきを広げたい方はぜひシェアしてください。"
+        }
+      },
+      seoTitle: "プラスチックごみが海へ届くまで｜短いビジュアルで知る影響",
+      seoDesc: "身の回りのプラスチックごみが水辺や海へつながる流れと、使い捨てを減らす習慣の大切さをわかりやすく伝えます。",
+      hashtag: "#アニメーション #環境 #プラスチック削減 #海を守る #学び",
+      tags: "プラスチックごみ 影響, 環境 解説, 使い捨て 減らす, アニメーション 学び"
+    }
+  }
+};
+
+const LANG_LABELS = {
+  id: "Bahasa Indonesia",
+  ms: "Bahasa Melayu / Malaysia",
+  en: "Bahasa Inggris",
+  zh: "Bahasa China",
+  ja: "Bahasa Jepang"
+};
+
+const LANG_BY_CREATOR = {
+  bisnis: ["id", "ms"],
+  konten: ["id", "en", "ms", "zh", "ja"]
+};
+
+const SPECS = [
+  { id: "hook", title: "Hook 3–5 Detik Pertama", sub: "Durasi" },
+  { id: "script", title: "Naskah + Segmen Detik + CTA", sub: "Durasi" },
+  { id: "seoTitle", title: "SEO • Judul", sub: "Judul" },
+  { id: "seoDesc", title: "SEO • Deskripsi", sub: "Deskripsi" },
+  { id: "hashtag", title: "SEO • Hashtag", sub: "Tagar" },
+  { id: "tags", title: "SEO • Tag", sub: "Tag" }
+];
+
+const P_RULES = {
+  TikTok: { hMin: 4, hMax: 7 },
+  Instagram: { hMin: 5, hMax: 10 },
+  Facebook: { hMin: 3, hMax: 6 },
+  Shorts: { hMin: 3, hMax: 5 },
+  Shopee: { hMin: 4, hMax: 8 },
+  Tokopedia: { hMin: 3, hMax: 6 }
+};
+
+let plat = "TikTok";
+let ctype = "konten";
+let kontenStyle = "psikologi";
+let lang = "id";
+let langDrawerOpen = false;
+let authMode = "login";
+let curUser = "";
+let vidMeta = { has: false, name: "", topic: "", dur: 15, orient: "9:16" };
+const prevScore = {};
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.add("hidden"), 2000);
+}
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(U_KEY) || "{}"); } catch (e) { return {}; }
+}
+function saveUsers(u) { localStorage.setItem(U_KEY, JSON.stringify(u)); }
+
+function setDrawerOpen(open) {
+  document.getElementById("navDrawer").classList.toggle("hidden", !open);
+}
+
+function toggleSub(subId, btnId, caretId, forceOpen) {
+  const sub = document.getElementById(subId);
+  const btn = document.getElementById(btnId);
+  const caret = document.getElementById(caretId);
+  if (!sub) return;
+  const nextOpen = typeof forceOpen === "boolean" ? forceOpen : sub.classList.contains("hidden");
+  sub.classList.toggle("hidden", !nextOpen);
+  if (btn) btn.classList.toggle("open", nextOpen);
+  if (caret) caret.textContent = nextOpen ? "▴" : "▾";
+}
+
+function renderLangOptions() {
+  const allowed = LANG_BY_CREATOR[ctype] || ["id", "en", "ms", "zh", "ja"];
+  if (!allowed.includes(lang)) {
+    lang = allowed[0];
+  }
+  document.getElementById("activeLangText").textContent = `Aktif: ${LANG_LABELS[lang] || LANG_LABELS.id}`;
+
+  const wrap = document.getElementById("langOptionsGroup");
+  wrap.className = allowed.length > 2 ? "g3" : "g2";
+  wrap.innerHTML = allowed.map((code) => (
+    `<button type="button" class="choice langbtn ${code === lang ? "active" : ""}" data-l="${code}">${LANG_LABELS[code]}</button>`
+  )).join("");
+
+  wrap.querySelectorAll(".langbtn").forEach((b) => {
+    b.addEventListener("click", () => {
+      lang = b.getAttribute("data-l") || "id";
+      renderLangOptions();
+      generateAll(false);
+    });
+  });
+}
+
+function renderFeatureCards() {
+  document.getElementById("cardsArea").innerHTML = SPECS.map((s) => (
+    `<section class="item">` +
+    `<span class="badge y" id="b-${s.id}">0/100</span>` +
+    `<div class="head"><div><h2>${s.title}</h2><div class="meta" id="sub-${s.id}">${s.sub}</div></div></div>` +
+    `<textarea id="f-${s.id}" ${s.id === "script" ? 'style="min-height:165px;"' : ""} readonly></textarea>` +
+    `<div class="meta" id="h-${s.id}" style="margin-top:4px;"></div>` +
+    `<div class="foot"><span class="meta" id="m-${s.id}">0</span>` +
+    `<div class="row" style="margin-top:0;flex:0 0 auto;"><button type="button" class="o eb" data-k="${s.id}" style="padding:4px 8px;font-size:11px;min-height:28px;flex:0 0 auto;">Edit</button>` +
+    `<button type="button" class="p cb" data-k="${s.id}" style="padding:4px 8px;font-size:11px;min-height:28px;flex:0 0 auto;">Salin</button></div></div>` +
+    `</section>`
+  )).join("");
+
+  document.querySelectorAll(".eb").forEach((b) => b.addEventListener("click", () => toggleEdit(b.getAttribute("data-k"), b)));
+  document.querySelectorAll(".cb").forEach((b) => b.addEventListener("click", () => {
+    const k = b.getAttribute("data-k");
+    copyVal(document.getElementById("f-" + k).value, "Disalin!");
+  }));
+  SPECS.forEach((s) => {
+    document.getElementById("f-" + s.id).addEventListener("input", () => scoreField(s.id, false));
+  });
+}
+
+function toggleEdit(k, btn) {
+  const el = document.getElementById("f-" + k);
+  if (el.readOnly) {
+    el.readOnly = false;
+    el.classList.add("editing");
+    el.focus();
+    btn.textContent = "Selesai";
+  } else {
+    el.readOnly = true;
+    el.classList.remove("editing");
+    btn.textContent = "Edit";
+    scoreField(k, false);
+  }
+}
+
+function getActivePack() {
+  if (ctype === "bisnis") {
+    return BUSINESS_BY_LANG[lang] || BUSINESS_BY_LANG.id;
+  }
+  const langPack = CONTENT_BY_LANG[lang] || CONTENT_BY_LANG.id;
+  return langPack[kontenStyle] || langPack.psikologi;
+}
+
+function topicNow() {
+  const raw = document.getElementById("topicInp").value.trim() || vidMeta.topic;
+  if (raw) return raw;
+  const pack = getActivePack();
+  return pack.defaultTopic || pack.label || "Topik";
+}
+
+function composeByDuration(pack, dur) {
+  const durations = pack.durations || {};
+  const chosen = durations[dur] || durations[60] || durations[15];
+  const hook = chosen ? chosen.hook : pack.hook;
+  const body = chosen ? chosen.body : pack.body;
+  const cta = chosen ? chosen.cta : pack.cta;
+
+  return {
+    hook,
+    script: `${body}\n${cta}`
+  };
+}
+
+function generateAll(reset) {
+  const pack = getActivePack();
+  const dur = parseInt(document.getElementById("durSelect")?.value || "15", 10);
+  const composed = composeByDuration(pack, dur);
+
+  const subHook = document.getElementById("sub-hook");
+  const subScript = document.getElementById("sub-script");
+  if (subHook) subHook.textContent = `${LANG_LABELS[lang] || LANG_LABELS.id} • ${dur}d`;
+  if (subScript) subScript.textContent = `Hook → Naskah → CTA (${dur}d)`;
+
+  const map = {
+    hook: composed.hook,
+    script: composed.script,
+    seoTitle: pack.seoTitle,
+    seoDesc: pack.seoDesc,
+    hashtag: pack.hashtag,
+    tags: pack.tags
+  };
+
+  SPECS.forEach((s) => {
+    const el = document.getElementById("f-" + s.id);
+    el.value = map[s.id];
+    el.readOnly = true;
+    el.classList.remove("editing");
+    const eb = document.querySelector(`.eb[data-k="${s.id}"]`);
+    if (eb) eb.textContent = "Edit";
+    if (reset) prevScore[s.id] = null;
+    scoreField(s.id, Boolean(reset));
+  });
+}
+
+function measureLength(text, currentLang) {
+  const clean = String(text || "").replace(/^\[\d+[–-]\d+d\]\s*/gm, "").trim();
+  if (!clean) return 0;
+  if (currentLang === "zh" || currentLang === "ja") {
+    return Array.from(clean.replace(/\s+/g, "")).length;
+  }
+  return clean.split(/\s+/).filter(Boolean).length;
+}
+
+function extractKeywords() {
+  const topicRaw = (document.getElementById("topicInp")?.value || vidMeta.topic || "").trim();
+  const detailRaw = (document.getElementById("detailInp")?.value || "").trim();
+  const pieces = [topicRaw, ...detailRaw.split(/[\n,，;；]+/)]
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const tokens = [];
+  pieces.forEach((p) => {
+    const low = p.toLowerCase();
+    if (!tokens.includes(low)) tokens.push(low);
+    low.split(/[\s/]+/).filter((w) => w.length >= 3).forEach((w) => {
+      if (!tokens.includes(w)) tokens.push(w);
+    });
+  });
+  return tokens;
+}
+
+function scoreField(k, init) {
+  const rawVal = document.getElementById("f-" + k).value.trim();
+  const val = rawVal.replace(/^\[\d+[–-]\d+d\]\s*/gm, "").trim();
+  const r = P_RULES[plat] || P_RULES.TikTok;
+  const dur = parseInt(document.getElementById("durSelect")?.value || "15", 10);
+  const isCJK = lang === "zh" || lang === "ja";
+  const unitName = isCJK ? "kar" : "kata";
+  const len = measureLength(val, lang);
+
+  let sc = 0;
+  let hint = "";
+  let meta = `${len} ${unitName}`;
+
+  if (!val) {
+    sc = 0;
+    hint = "Kosong.";
+  } else if (k === "hashtag") {
+    const hs = val.match(/#[^\s#]+/g) || [];
+    meta = `${hs.length} tagar`;
+    const countOk = hs.length >= r.hMin && hs.length <= Math.max(r.hMax + 2, 10);
+    const hasHashChar = hs.length > 0;
+    sc = (hasHashChar ? 60 : 20) + (countOk ? 40 : 20);
+    if (!countOk) hint = `Target ${plat}: ${r.hMin}–${r.hMax} tagar.`;
+  } else if (k === "tags") {
+    const ts = val.split(/[,，]+/).map((x) => x.trim()).filter(Boolean);
+    meta = `${ts.length} tag`;
+    const enoughTags = ts.length >= 4 && ts.length <= 15;
+    sc = (ts.length > 0 ? 55 : 15) + (enoughTags ? 45 : 22);
+    if (!enoughTags) hint = "4–15 tag.";
+  } else {
+    const ranges = {
+      hook: isCJK ? [12, 95] : [6, 42],
+      script: isCJK
+        ? (dur <= 15 ? [20, 120] : dur <= 30 ? [45, 220] : dur <= 45 ? [75, 340] : [110, 460])
+        : (dur <= 15 ? [10, 65] : dur <= 30 ? [22, 125] : dur <= 45 ? [38, 190] : [55, 260]),
+      seoTitle: isCJK ? [10, 60] : [5, 24],
+      seoDesc: isCJK ? [25, 180] : [14, 85]
+    };
+    const [minLen, maxLen] = ranges[k] || [5, 120];
+    let lenPts = 35;
+    if (len >= minLen && len <= maxLen) {
+      lenPts = 55;
+      hint = "Sesuai durasi & SEO.";
+    } else if (len < minLen) {
+      lenPts = Math.max(18, Math.round((len / Math.max(1, minLen)) * 50));
+      hint = `Min. ${minLen} ${unitName}.`;
+    } else {
+      lenPts = Math.max(25, Math.round((maxLen / Math.max(1, len)) * 50));
+      hint = `Maks. ${maxLen} ${unitName}.`;
+    }
+
+    const endPunct = isCJK ? /[。！？!?."”’）)]$/ : /[.!?…"'”’)]$/;
+    const structPts = endPunct.test(val) ? 25 : 14;
+
+    const kws = extractKeywords();
+    let kwPts = 20;
+    if (kws.length > 0) {
+      const hay = isCJK ? val.replace(/\s+/g, "").toLowerCase() : val.toLowerCase();
+      const matched = kws.filter((w) => hay.includes(isCJK ? w.replace(/\s+/g, "") : w)).length;
+      kwPts = matched > 0 ? Math.min(20, 12 + matched * 4) : 8;
+    }
+
+    sc = lenPts + structPts + kwPts;
+  }
+
+  sc = Math.max(0, Math.min(100, sc));
+  const b = document.getElementById("b-" + k);
+  b.className = "badge " + (sc <= 40 ? "r" : sc <= 75 ? "y" : "g");
+
+  let deltaStr = "";
+  if (!init && typeof prevScore[k] === "number" && prevScore[k] !== sc) {
+    const d = sc - prevScore[k];
+    deltaStr = d > 0 ? ` (+${d})` : ` (${d})`;
+  }
+  b.textContent = `${sc}/100${deltaStr}`;
+  prevScore[k] = sc;
+
+  document.getElementById("h-" + k).textContent = hint;
+  document.getElementById("m-" + k).textContent = meta;
+}
+
+async function copyVal(txt, okMsg) {
+  if (!txt) return toast("Kosong.");
+  try {
+    await navigator.clipboard.writeText(txt);
+    toast(okMsg);
+  } catch (e) {
+    toast("Salin manual.");
+  }
+}
+
+function copyAll() {
+  const out = SPECS.map((s) => `[${s.title}]\n${document.getElementById("f-" + s.id).value}`).join("\n\n");
+  copyVal(out, "Disalin!");
+}
+
+function onVideoChange(ev) {
+  const f = ev.target && ev.target.files ? ev.target.files[0] : null;
+  if (!f) return;
+  const clean = f.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ").trim();
+  const tInp = document.getElementById("topicInp");
+  if (!tInp.value.trim() && clean) tInp.value = clean;
+
+  const probe = document.createElement("video");
+  probe.preload = "metadata";
+  const u = URL.createObjectURL(f);
+  probe.src = u;
+  probe.onloadedmetadata = () => {
+    const dur = isFinite(probe.duration) && probe.duration > 0 ? Math.max(15, Math.min(60, Math.round(probe.duration))) : 15;
+    const orient = (probe.videoHeight || 1280) > (probe.videoWidth || 720) ? "9:16" : "16:9";
+    vidMeta = { has: true, name: f.name, topic: clean, dur, orient };
+    const snap = [15, 30, 45, 60].reduce((a, b) => (Math.abs(b - dur) < Math.abs(a - dur) ? b : a));
+    document.getElementById("durSelect").value = String(snap);
+    URL.revokeObjectURL(u);
+    const info = document.getElementById("vidInfo");
+    info.textContent = `${f.name} • ${snap}d • ${orient}`;
+    info.classList.remove("hidden");
+    generateAll(true);
+  };
+}
+
+function getHist() {
+  if (curUser) return (getUsers()[curUser] && getUsers()[curUser].hist) || [];
+  try { return JSON.parse(localStorage.getItem(G_KEY) || "[]"); } catch (e) { return []; }
+}
+function setHist(list) {
+  const cut = list.slice(0, MAX_DRAFTS);
+  if (curUser) {
+    const u = getUsers();
+    if (u[curUser]) { u[curUser].hist = cut; saveUsers(u); }
+  } else {
+    localStorage.setItem(G_KEY, JSON.stringify(cut));
+  }
+}
+function saveHist() {
+  const fields = {};
+  SPECS.forEach((s) => { fields[s.id] = document.getElementById("f-" + s.id).value; });
+  const durVal = document.getElementById("durSelect")?.value || "15";
+  const list = getHist();
+  list.unshift({
+    topic: topicNow(),
+    plat,
+    ctype,
+    kontenStyle,
+    lang,
+    dur: durVal,
+    fields,
+    at: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+  });
+  setHist(list);
+  renderHist();
+  toast("Tersimpan!");
+}
+
+function deleteDraftAt(idx) {
+  const list = getHist();
+  if (idx < 0 || idx >= list.length) return;
+  const next = list.filter((_, pos) => pos !== idx);
+  setHist(next);
+  renderHist();
+  toast("Dihapus!");
+}
+
+function loadDraftAt(idx) {
+  const it = getHist()[idx];
+  if (!it) return;
+  document.getElementById("topicInp").value = it.topic || "";
+  if (it.dur && document.getElementById("durSelect")) {
+    document.getElementById("durSelect").value = String(it.dur);
+  }
+  setPlat(it.plat || "TikTok", false);
+  if (it.kontenStyle) setKontenStyle(it.kontenStyle, false);
+  setCtype(it.ctype || "konten", false);
+  lang = it.lang || "id";
+  renderLangOptions();
+  SPECS.forEach((s) => {
+    const el = document.getElementById("f-" + s.id);
+    el.value = (it.fields && it.fields[s.id]) || "";
+    el.readOnly = true;
+    el.classList.remove("editing");
+    prevScore[s.id] = null;
+    scoreField(s.id, true);
+  });
+  setDrawerOpen(false);
+  toast("Dimuat!");
+}
+
+function renderHist() {
+  const list = getHist();
+  const drawerPreview = document.getElementById("drawerHistPreview");
+  const drawerCount = document.getElementById("drawerDraftCount");
+
+  if (drawerCount) drawerCount.textContent = `${list.length}/${MAX_DRAFTS}`;
+
+  if (!drawerPreview) return;
+  if (!list.length) {
+    drawerPreview.innerHTML = `<div class="meta">Kosong.</div>`;
+    return;
+  }
+
+  drawerPreview.innerHTML = list.map((it, i) => (
+    `<div class="hist">` +
+    `<div style="min-width:0;flex:1 1 65px;"><strong style="font-size:10.5px;font-weight:800;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.topic}</strong><div class="meta">${it.dur || 15}d</div></div>` +
+    `<div class="hist-actions">` +
+    `<button type="button" class="p ldb" data-i="${i}">Muat</button>` +
+    `<button type="button" class="d dlb" data-i="${i}">Hapus</button>` +
+    `</div></div>`
+  )).join("");
+
+  drawerPreview.querySelectorAll(".ldb").forEach((b) => {
+    b.addEventListener("click", () => {
+      const idx = parseInt(b.getAttribute("data-i") || "0", 10);
+      loadDraftAt(idx);
+    });
+  });
+
+  drawerPreview.querySelectorAll(".dlb").forEach((b) => {
+    b.addEventListener("click", () => {
+      const idx = parseInt(b.getAttribute("data-i") || "-1", 10);
+      deleteDraftAt(idx);
+    });
+  });
+}
+
+function setPlat(p, regen) {
+  plat = p;
+  document.querySelectorAll("#platGroup .choice").forEach((b) => b.classList.toggle("active", b.getAttribute("data-p") === p));
+  if (regen) generateAll(false);
+}
+
+function setKontenStyle(ks, regen) {
+  kontenStyle = ks;
+  document.querySelectorAll("#kontenStyleGroup .kstyle").forEach((b) => b.classList.toggle("active", b.getAttribute("data-ks") === ks));
+  if (regen) generateAll(false);
+}
+
+function setCtype(t, regen) {
+  ctype = t;
+  document.querySelectorAll("#subTypeKreator [data-t]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-t") === t));
+  document.getElementById("kontenStyleWrap").classList.toggle("hidden", t !== "konten");
+  renderLangOptions();
+  if (regen) generateAll(false);
+}
+
+function openAuth(m) {
+  authMode = m;
+  const reg = m === "register";
+  document.getElementById("authTitle").textContent = reg ? "Daftar" : "Login";
+  document.getElementById("regWrap").classList.toggle("hidden", !reg);
+  document.getElementById("btnAuthSubmit").textContent = reg ? "Daftar" : "Login";
+  document.getElementById("btnSwitchAuth").textContent = reg ? "Login" : "Daftar";
+  document.getElementById("authModal").classList.remove("hidden");
+}
+function submitAuth() {
+  const u = document.getElementById("authUser").value.trim().toLowerCase();
+  const p = document.getElementById("authPass").value.trim();
+  const n = document.getElementById("regName").value.trim() || "Kreator";
+  if (!u || p.length < 4) return toast("Min. 4 karakter.");
+  const users = getUsers();
+  if (authMode === "register") {
+    if (users[u]) return toast("Sudah ada.");
+    users[u] = { u, p, n, hist: [] };
+    saveUsers(users);
+    loginOk(u);
+    document.getElementById("authModal").classList.add("hidden");
+    setDrawerOpen(false);
+    toast("Terdaftar!");
+  } else {
+    if (!users[u] || users[u].p !== p) return toast("Akun/sandi salah.");
+    loginOk(u);
+    document.getElementById("authModal").classList.add("hidden");
+    setDrawerOpen(false);
+    toast("Login berhasil!");
+  }
+}
+function loginOk(u) {
+  curUser = u;
+  localStorage.setItem(S_KEY, u);
+  const displayName = (getUsers()[u] && getUsers()[u].n) || u;
+  document.getElementById("guestMenuActions").classList.add("hidden");
+  document.getElementById("userMenuActions").classList.remove("hidden");
+  document.getElementById("userLabel").textContent = displayName;
+  document.getElementById("headerAccountText").textContent = displayName;
+  renderHist();
+}
+function logoutOk() {
+  curUser = "";
+  localStorage.removeItem(S_KEY);
+  document.getElementById("userMenuActions").classList.add("hidden");
+  document.getElementById("guestMenuActions").classList.remove("hidden");
+  document.getElementById("headerAccountText").textContent = "Tamu";
+  renderHist();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderFeatureCards();
+  setCtype(ctype, false);
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then((regs) => {
+      regs.forEach((r) => r.unregister());
+    }).catch(() => {});
+  }
+  if ("caches" in window) {
+    caches.keys().then((keys) => keys.forEach((k) => caches.delete(k))).catch(() => {});
+  }
+
+  document.getElementById("btnOpenMenu").addEventListener("click", () => setDrawerOpen(true));
+  document.getElementById("btnCloseMenu").addEventListener("click", () => setDrawerOpen(false));
+  document.getElementById("navDrawer").addEventListener("click", (e) => {
+    if (e.target && e.target.id === "navDrawer") setDrawerOpen(false);
+  });
+  document.getElementById("btnNavTypeKreator").addEventListener("click", () => toggleSub("subTypeKreator", "btnNavTypeKreator", "caretType"));
+  document.getElementById("btnNavDraf").addEventListener("click", () => toggleSub("subDraf", "btnNavDraf", "caretDraf"));
+  document.getElementById("btnDrawerClearDrafts").addEventListener("click", () => {
+    setHist([]);
+    renderHist();
+    toast("Dihapus!");
+  });
+
+  document.getElementById("btnToggleLang").addEventListener("click", () => {
+    langDrawerOpen = !langDrawerOpen;
+    document.getElementById("langDrawer").classList.toggle("hidden", !langDrawerOpen);
+  });
+
+  document.querySelectorAll("#platGroup .choice").forEach((b) => b.addEventListener("click", () => setPlat(b.getAttribute("data-p"), true)));
+  document.querySelectorAll("#subTypeKreator [data-t]").forEach((b) => b.addEventListener("click", () => {
+    setCtype(b.getAttribute("data-t"), true);
+    setDrawerOpen(false);
+  }));
+  document.querySelectorAll("#kontenStyleGroup .kstyle").forEach((b) => b.addEventListener("click", () => setKontenStyle(b.getAttribute("data-ks"), true)));
+  document.getElementById("durSelect").addEventListener("change", () => {
+    generateAll(false);
+    toast(`${document.getElementById("durSelect").value}d`);
+  });
+  document.getElementById("topicInp").addEventListener("input", () => {
+    SPECS.forEach((s) => scoreField(s.id, false));
+  });
+  document.getElementById("detailInp").addEventListener("input", () => {
+    SPECS.forEach((s) => scoreField(s.id, false));
+  });
+  document.getElementById("vidInput").addEventListener("change", onVideoChange);
+  document.getElementById("btnGen").addEventListener("click", () => {
+    generateAll(false);
+    toast("Siap!");
+  });
+  document.getElementById("btnCopyAll").addEventListener("click", copyAll);
+  document.getElementById("btnSave").addEventListener("click", saveHist);
+
+  document.getElementById("btnMenuDaftar").addEventListener("click", () => openAuth("register"));
+  document.getElementById("btnMenuMasuk").addEventListener("click", () => openAuth("login"));
+  document.getElementById("btnCloseAuth").addEventListener("click", () => document.getElementById("authModal").classList.add("hidden"));
+  document.getElementById("btnSwitchAuth").addEventListener("click", () => openAuth(authMode === "login" ? "register" : "login"));
+  document.getElementById("btnAuthSubmit").addEventListener("click", submitAuth);
+  document.getElementById("btnLogout").addEventListener("click", logoutOk);
+
+  const saved = localStorage.getItem(S_KEY) || "";
+  if (saved && getUsers()[saved]) loginOk(saved);
+  renderHist();
+  generateAll(true);
+});
+  </script>
+</body>
+</html>
